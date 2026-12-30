@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9a110355240fb5df20f43edb6f0a3085",
+    "content-hash": "a6c682ddb9ad7178af4fbe9ef6908b0f",
     "packages": [
         {
             "name": "brick/math",
@@ -771,16 +771,16 @@
         },
         {
             "name": "bytic/controllers",
-            "version": "dev-claude/project-thread-vecp0w",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/controllers.git",
-                "reference": "53a6d9f6881eb462aeb770f96b6eba8cc0058cb6"
+                "reference": "05b7f4c60e28426016625e073e9d9969dc3891db"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/controllers/zipball/53a6d9f6881eb462aeb770f96b6eba8cc0058cb6",
-                "reference": "53a6d9f6881eb462aeb770f96b6eba8cc0058cb6",
+                "url": "https://api.github.com/repos/bytic/controllers/zipball/05b7f4c60e28426016625e073e9d9969dc3891db",
+                "reference": "05b7f4c60e28426016625e073e9d9969dc3891db",
                 "shasum": ""
             },
             "require": {
@@ -802,6 +802,7 @@
                 "bytic/view": "^1.0|^2.0",
                 "mockery/mockery": "^1.0"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -825,9 +826,9 @@
             "homepage": "https://github.com/bytic/controllers",
             "support": {
                 "issues": "https://github.com/bytic/controllers/issues",
-                "source": "https://github.com/bytic/controllers/tree/claude/project-thread-vecp0w"
+                "source": "https://github.com/bytic/controllers/tree/master"
             },
-            "time": "2026-12-30T21:14:26+00:00"
+            "time": "2026-12-30T21:59:03+00:00"
         },
         {
             "name": "bytic/controllers-extra",
@@ -17388,9 +17389,9 @@
     "aliases": [
         {
             "package": "bytic/controllers",
-            "version": "dev-claude/project-thread-vecp0w",
-            "alias": "2.0.5",
-            "alias_normalized": "2.0.5.0"
+            "version": "9999999-dev",
+            "alias": "2.1.0",
+            "alias_normalized": "2.1.0.0"
         }
     ],
     "minimum-stability": "dev",

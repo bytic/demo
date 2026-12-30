@@ -15,7 +15,7 @@
     "bytic/console": "^2.0",
     "bytic/container": "^2.0.9",
     "bytic/contracts": "^1.0",
-    "bytic/controllers": "dev-claude/project-thread-vecp0w as 2.0.5",
+    "bytic/controllers": "dev-master as 2.1.0",
     "bytic/cookie": "^1.0",
     "bytic/dispatcher": "^2.1",
     "bytic/dotenv": "^4.0",
