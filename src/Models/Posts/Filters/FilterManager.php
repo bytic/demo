@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Posts\Filters;
+
+/**
+ * bytic/orm finds this class by its name. It holds the filters of the post list in the admin.
+ */
+class FilterManager extends \Nip\Records\Filters\FilterManager
+{
+    public function init()
+    {
+        $this->addFilter((new TextFilter())->setField('title'));
+        $this->addFilter((new \Nip\Records\Filters\Column\BasicFilter())->setField('id_user'));
+    }
+}

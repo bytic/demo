@@ -1,0 +1,15 @@
+# Only the database. PHP runs on your machine, see README.md
+services:
+  database:
+    image: mariadb:10.11
+    ports: ["127.0.0.1:3306:3306"]
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: bytic_demo
+      MARIADB_USER: demo
+      MARIADB_PASSWORD: demo
+    volumes:
+      - database:/var/lib/mysql
+      - ./database/docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  database:
