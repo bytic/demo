@@ -8,7 +8,7 @@
     "ext-pdo": "*",
     "bytic/admin-base": "^2.0",
     "bytic/application": "^2.0",
-    "bytic/auth": "^2.0",
+    "bytic/auth": "^2.1",
     "bytic/cache": "^2.0",
     "bytic/common": "^2.0",
     "bytic/config": "^2.0",

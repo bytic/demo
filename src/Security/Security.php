@@ -44,8 +44,6 @@ final class Security
             return null;
         }
 
-        // A new session id, so that an id known before the login is useless after it
-        request()->getSession()->migrate(true);
         $user->last_login = date('Y-m-d H:i:s');
         $user->update();
         $this->users()->setAndSaveCurrent($user);
