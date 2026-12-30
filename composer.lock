@@ -993,16 +993,16 @@
         },
         {
             "name": "bytic/database",
-            "version": "2.0.1",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/database.git",
-                "reference": "4230811ee5ed9b040408a1436a546eecd5c9168d"
+                "reference": "3949689484a7665bc2d85e892c41c4db549919d3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/database/zipball/4230811ee5ed9b040408a1436a546eecd5c9168d",
-                "reference": "4230811ee5ed9b040408a1436a546eecd5c9168d",
+                "url": "https://api.github.com/repos/bytic/database/zipball/3949689484a7665bc2d85e892c41c4db549919d3",
+                "reference": "3949689484a7665bc2d85e892c41c4db549919d3",
                 "shasum": ""
             },
             "require": {
@@ -1047,9 +1047,9 @@
             "homepage": "https://github.com/ByTIC/view",
             "support": {
                 "issues": "https://github.com/bytic/database/issues",
-                "source": "https://github.com/bytic/database/tree/2.0.1"
+                "source": "https://github.com/bytic/database/tree/2.1.0"
             },
-            "time": "2025-12-09T14:53:42+00:00"
+            "time": "2026-12-30T22:28:02+00:00"
         },
         {
             "name": "bytic/debug",
@@ -1447,16 +1447,16 @@
         },
         {
             "name": "bytic/form",
-            "version": "2.0.14",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/form.git",
-                "reference": "da9416fff815d9393792f938193b9221656c50db"
+                "reference": "c184db7715ca1f1de16d6e01a14cadda93fe6888"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/form/zipball/da9416fff815d9393792f938193b9221656c50db",
-                "reference": "da9416fff815d9393792f938193b9221656c50db",
+                "url": "https://api.github.com/repos/bytic/form/zipball/c184db7715ca1f1de16d6e01a14cadda93fe6888",
+                "reference": "c184db7715ca1f1de16d6e01a14cadda93fe6888",
                 "shasum": ""
             },
             "require": {
@@ -1498,9 +1498,9 @@
             "homepage": "https://github.com/ByTIC/form",
             "support": {
                 "issues": "https://github.com/bytic/form/issues",
-                "source": "https://github.com/bytic/form/tree/2.0.14"
+                "source": "https://github.com/bytic/form/tree/2.1.0"
             },
-            "time": "2026-12-30T21:23:54+00:00"
+            "time": "2026-12-30T22:27:55+00:00"
         },
         {
             "name": "bytic/framework",
@@ -3747,16 +3747,16 @@
         },
         {
             "name": "bytic/view",
-            "version": "2.0.12",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/view.git",
-                "reference": "cf2ac84160571a274415d20fffc514d44f1d4a3f"
+                "reference": "47bbb96c586036f13259170beea8165560496e2b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/view/zipball/cf2ac84160571a274415d20fffc514d44f1d4a3f",
-                "reference": "cf2ac84160571a274415d20fffc514d44f1d4a3f",
+                "url": "https://api.github.com/repos/bytic/view/zipball/47bbb96c586036f13259170beea8165560496e2b",
+                "reference": "47bbb96c586036f13259170beea8165560496e2b",
                 "shasum": ""
             },
             "require": {
@@ -3770,7 +3770,11 @@
             },
             "require-dev": {
                 "bytic/http": "^0.9 || ^1.0 |^2.0",
-                "bytic/phpqatools": "^1.0"
+                "bytic/phpqatools": "^1.0",
+                "twig/twig": "^3.4.3"
+            },
+            "suggest": {
+                "twig/twig": "Needed to render Twig templates with TwigView or ViewFactory::createWithTwig()"
             },
             "type": "library",
             "autoload": {
@@ -3798,9 +3802,9 @@
             "homepage": "https://github.com/ByTIC/view",
             "support": {
                 "issues": "https://github.com/bytic/view/issues",
-                "source": "https://github.com/bytic/view/tree/2.0.12"
+                "source": "https://github.com/bytic/view/tree/2.1.0"
             },
-            "time": "2025-06-18T09:20:43+00:00"
+            "time": "2026-12-30T22:27:59+00:00"
         },
         {
             "name": "cakephp/chronos",
