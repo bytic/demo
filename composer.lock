@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b0f41a87ff24a13db0b472fcc102bcf7",
+    "content-hash": "7e783c98d81edb55356fd592bc1d8d0e",
     "packages": [
         {
             "name": "brick/math",
@@ -177,17 +177,18 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/application.git",
-                "reference": "098ff1c98318b42135d0814f4fa5d1e227412ba2"
+                "reference": "fa6489c08ff22514fd23a95cb5606e24d3a23560"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/application/zipball/098ff1c98318b42135d0814f4fa5d1e227412ba2",
-                "reference": "098ff1c98318b42135d0814f4fa5d1e227412ba2",
+                "url": "https://api.github.com/repos/bytic/application/zipball/fa6489c08ff22514fd23a95cb5606e24d3a23560",
+                "reference": "fa6489c08ff22514fd23a95cb5606e24d3a23560",
                 "shasum": ""
             },
             "require": {
                 "bytic/container": "^1.0|^2.0",
                 "bytic/dotenv": "^4.0",
+                "php": "^8.2",
                 "symfony/http-foundation": "^6.0|^7.0|^8.0",
                 "symfony/http-kernel": "^6.0|^7.0|^8.0"
             },
@@ -244,7 +245,7 @@
                 "issues": "https://github.com/bytic/application/issues",
                 "source": "https://github.com/bytic/application/tree/master"
             },
-            "time": "2026-12-30T21:36:34+00:00"
+            "time": "2026-12-30T21:41:43+00:00"
         },
         {
             "name": "bytic/assets",
@@ -657,7 +658,7 @@
         },
         {
             "name": "bytic/container",
-            "version": "dev-master",
+            "version": "2.0.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/container.git",
@@ -682,7 +683,6 @@
                 "mockery/mockery": "^1.6",
                 "phpunit/phpunit": "^10.5"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "files": [
@@ -710,7 +710,7 @@
             "homepage": "https://github.com/ByTIC/view",
             "support": {
                 "issues": "https://github.com/bytic/container/issues",
-                "source": "https://github.com/bytic/container/tree/master"
+                "source": "https://github.com/bytic/container/tree/2.0.9"
             },
             "time": "2026-12-30T20:49:52+00:00"
         },
@@ -1138,7 +1138,7 @@
         },
         {
             "name": "bytic/dispatcher",
-            "version": "dev-master",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/dispatcher.git",
@@ -1165,7 +1165,6 @@
             "suggest": {
                 "bytic/controllers": "Required for ByTIC controller integration (^0.9, ^1.0 or ^2.0)"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -1186,7 +1185,7 @@
             "homepage": "https://github.com/bytic/dispatcher",
             "support": {
                 "issues": "https://github.com/bytic/dispatcher/issues",
-                "source": "https://github.com/bytic/dispatcher/tree/master"
+                "source": "https://github.com/bytic/dispatcher/tree/2.1.0"
             },
             "time": "2026-12-30T21:10:23+00:00"
         },
@@ -1239,7 +1238,7 @@
         },
         {
             "name": "bytic/event-dispatcher",
-            "version": "dev-master",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/event-dispatcher.git",
@@ -1274,7 +1273,6 @@
                 "league/event": "^2.0|^3.0",
                 "queue-interop/queue-interop": "^0.7 || ^0.8"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "files": [
@@ -1305,7 +1303,7 @@
             ],
             "support": {
                 "issues": "https://github.com/bytic/event-dispatcher/issues",
-                "source": "https://github.com/bytic/event-dispatcher/tree/master"
+                "source": "https://github.com/bytic/event-dispatcher/tree/2.1.0"
             },
             "time": "2026-12-30T20:49:56+00:00"
         },
@@ -1726,7 +1724,7 @@
         },
         {
             "name": "bytic/http",
-            "version": "dev-master",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/http.git",
@@ -1762,7 +1760,6 @@
                 "filp/whoops": "^2.4",
                 "mockery/mockery": "^1.0"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "files": [
@@ -1790,7 +1787,7 @@
             "homepage": "https://github.com/bytic/http",
             "support": {
                 "issues": "https://github.com/bytic/http/issues",
-                "source": "https://github.com/bytic/http/tree/master"
+                "source": "https://github.com/bytic/http/tree/2.1.0"
             },
             "time": "2026-12-30T20:50:09+00:00"
         },
@@ -2104,7 +2101,7 @@
         },
         {
             "name": "bytic/mail",
-            "version": "dev-master",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/mail.git",
@@ -2138,7 +2135,6 @@
                 "sendgrid/sendgrid": "^7.0||^8.0",
                 "symfony/amazon-mailer": "^5.0 || ^6.0 || ^7.0 || ^8.0"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -2162,7 +2158,7 @@
             "homepage": "https://github.com/bytic/mail",
             "support": {
                 "issues": "https://github.com/bytic/mail/issues",
-                "source": "https://github.com/bytic/mail/tree/master"
+                "source": "https://github.com/bytic/mail/tree/2.1.0"
             },
             "time": "2026-12-30T20:50:29+00:00"
         },
@@ -2279,16 +2275,16 @@
         },
         {
             "name": "bytic/medialibrary",
-            "version": "1.0.2",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/MediaLibrary.git",
-                "reference": "49bddecd02b23a3b2754d9fda044cc393ba6b30f"
+                "reference": "dce23b16f6512be50e88f5a88c7ab3badb62a214"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/MediaLibrary/zipball/49bddecd02b23a3b2754d9fda044cc393ba6b30f",
-                "reference": "49bddecd02b23a3b2754d9fda044cc393ba6b30f",
+                "url": "https://api.github.com/repos/bytic/MediaLibrary/zipball/dce23b16f6512be50e88f5a88c7ab3badb62a214",
+                "reference": "dce23b16f6512be50e88f5a88c7ab3badb62a214",
                 "shasum": ""
             },
             "require": {
@@ -2330,9 +2326,9 @@
             "description": "Media Library used by Nip Framework",
             "support": {
                 "issues": "https://github.com/bytic/MediaLibrary/issues",
-                "source": "https://github.com/bytic/MediaLibrary/tree/1.0.2"
+                "source": "https://github.com/bytic/MediaLibrary/tree/1.1.0"
             },
-            "time": "2026-11-26T22:16:51+00:00"
+            "time": "2026-12-30T20:50:33+00:00"
         },
         {
             "name": "bytic/memoize",
@@ -3456,7 +3452,7 @@
         },
         {
             "name": "bytic/session",
-            "version": "dev-master",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/session.git",
@@ -3480,7 +3476,6 @@
                 "bytic/config": "^1.0 || ^2.0",
                 "bytic/phpqatools": "^1.0"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -3505,7 +3500,7 @@
             "homepage": "https://github.com/bytic/session",
             "support": {
                 "issues": "https://github.com/bytic/session/issues",
-                "source": "https://github.com/bytic/session/tree/master"
+                "source": "https://github.com/bytic/session/tree/2.1.0"
             },
             "time": "2026-12-30T20:50:22+00:00"
         },
@@ -3555,7 +3550,7 @@
         },
         {
             "name": "bytic/translation",
-            "version": "dev-master",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/translation.git",
@@ -3584,7 +3579,6 @@
                 "bytic/phpqatools": "^1.0",
                 "bytic/router": "^1.0|^2.0"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "files": [
@@ -3607,7 +3601,7 @@
             "description": "Bytic translation component",
             "support": {
                 "issues": "https://github.com/bytic/translation/issues",
-                "source": "https://github.com/bytic/translation/tree/master"
+                "source": "https://github.com/bytic/translation/tree/2.1.0"
             },
             "time": "2026-12-30T20:50:26+00:00"
         },
@@ -17391,65 +17385,16 @@
             "alias_normalized": "1.0.20.0"
         },
         {
-            "package": "bytic/container",
-            "version": "9999999-dev",
-            "alias": "2.0.9",
-            "alias_normalized": "2.0.9.0"
-        },
-        {
             "package": "bytic/controllers",
             "version": "dev-claude/project-thread-vecp0w",
             "alias": "2.0.5",
             "alias_normalized": "2.0.5.0"
-        },
-        {
-            "package": "bytic/dispatcher",
-            "version": "9999999-dev",
-            "alias": "2.0.3",
-            "alias_normalized": "2.0.3.0"
-        },
-        {
-            "package": "bytic/event-dispatcher",
-            "version": "9999999-dev",
-            "alias": "2.0.2",
-            "alias_normalized": "2.0.2.0"
-        },
-        {
-            "package": "bytic/http",
-            "version": "9999999-dev",
-            "alias": "2.0.13",
-            "alias_normalized": "2.0.13.0"
-        },
-        {
-            "package": "bytic/mail",
-            "version": "9999999-dev",
-            "alias": "2.0.2",
-            "alias_normalized": "2.0.2.0"
-        },
-        {
-            "package": "bytic/session",
-            "version": "9999999-dev",
-            "alias": "2.0.1",
-            "alias_normalized": "2.0.1.0"
-        },
-        {
-            "package": "bytic/translation",
-            "version": "9999999-dev",
-            "alias": "2.0.1",
-            "alias_normalized": "2.0.1.0"
         }
     ],
     "minimum-stability": "dev",
     "stability-flags": {
         "bytic/application": 20,
-        "bytic/container": 20,
-        "bytic/controllers": 20,
-        "bytic/dispatcher": 20,
-        "bytic/event-dispatcher": 20,
-        "bytic/http": 20,
-        "bytic/mail": 20,
-        "bytic/session": 20,
-        "bytic/translation": 20
+        "bytic/controllers": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
