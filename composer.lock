@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1edc5034f2f49fdbd381abd468ae555b",
+    "content-hash": "b0f41a87ff24a13db0b472fcc102bcf7",
     "packages": [
         {
             "name": "brick/math",
@@ -173,16 +173,16 @@
         },
         {
             "name": "bytic/application",
-            "version": "dev-claude/project-thread-vecp0w",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/application.git",
-                "reference": "b69d2a8021260180688dc31fc425e0e9a7a715ca"
+                "reference": "098ff1c98318b42135d0814f4fa5d1e227412ba2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/application/zipball/b69d2a8021260180688dc31fc425e0e9a7a715ca",
-                "reference": "b69d2a8021260180688dc31fc425e0e9a7a715ca",
+                "url": "https://api.github.com/repos/bytic/application/zipball/098ff1c98318b42135d0814f4fa5d1e227412ba2",
+                "reference": "098ff1c98318b42135d0814f4fa5d1e227412ba2",
                 "shasum": ""
             },
             "require": {
@@ -216,6 +216,7 @@
                 "symfony/framework-bundle": "Needed by most Symfony bundles, see the README",
                 "symfony/runtime": "Runs the Symfony-style front controller from stubs/public/index.php"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "files": [
@@ -241,9 +242,9 @@
             "description": "bytic Framework - application package",
             "support": {
                 "issues": "https://github.com/bytic/application/issues",
-                "source": "https://github.com/bytic/application/tree/claude/project-thread-vecp0w"
+                "source": "https://github.com/bytic/application/tree/master"
             },
-            "time": "2026-12-25T12:13:38+00:00"
+            "time": "2026-12-30T21:36:34+00:00"
         },
         {
             "name": "bytic/assets",
@@ -299,16 +300,16 @@
         },
         {
             "name": "bytic/auth",
-            "version": "2.0.3",
+            "version": "2.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/auth.git",
-                "reference": "67cdebaa3e105bb04897970c602094a9b0ef8a2f"
+                "reference": "25db7496dc85961efa13a95d5d923e2e679c191e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/auth/zipball/67cdebaa3e105bb04897970c602094a9b0ef8a2f",
-                "reference": "67cdebaa3e105bb04897970c602094a9b0ef8a2f",
+                "url": "https://api.github.com/repos/bytic/auth/zipball/25db7496dc85961efa13a95d5d923e2e679c191e",
+                "reference": "25db7496dc85961efa13a95d5d923e2e679c191e",
                 "shasum": ""
             },
             "require": {
@@ -326,9 +327,9 @@
                 "psr/log": "^1.1 || ^2.0 || ^3.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
                 "symfony/event-dispatcher-contracts": "^2.5 || ^3.0",
-                "symfony/http-foundation": "^5.3 || ^6.0 || ^7.0",
-                "symfony/security-core": "^5.3 || ^6.0 || ^7.0",
-                "symfony/security-http": "^5.3 || ^6.0 || ^7.0"
+                "symfony/http-foundation": "^5.3 || ^6.0 || ^7.0 || ^8.0",
+                "symfony/security-core": "^5.3 || ^6.0 || ^7.0 || ^8.0",
+                "symfony/security-http": "^5.3 || ^6.0 || ^7.0 || ^8.0"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.0",
@@ -364,22 +365,22 @@
             "description": "Auth Classes used by ByTIC Framework",
             "support": {
                 "issues": "https://github.com/bytic/auth/issues",
-                "source": "https://github.com/bytic/auth/tree/2.0.3"
+                "source": "https://github.com/bytic/auth/tree/2.0.4"
             },
-            "time": "2026-12-12T19:44:11+00:00"
+            "time": "2026-12-30T21:24:05+00:00"
         },
         {
             "name": "bytic/cache",
-            "version": "2.0.1",
+            "version": "2.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/cache.git",
-                "reference": "cef10df4362fe48cc083ad1219ddd74264f19780"
+                "reference": "d7418b83f54e7fa1f8233b7a7d74cb3f2b78f7df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/cache/zipball/cef10df4362fe48cc083ad1219ddd74264f19780",
-                "reference": "cef10df4362fe48cc083ad1219ddd74264f19780",
+                "url": "https://api.github.com/repos/bytic/cache/zipball/d7418b83f54e7fa1f8233b7a7d74cb3f2b78f7df",
+                "reference": "d7418b83f54e7fa1f8233b7a7d74cb3f2b78f7df",
                 "shasum": ""
             },
             "require": {
@@ -426,9 +427,9 @@
             "homepage": "https://github.com/bytic/cache",
             "support": {
                 "issues": "https://github.com/bytic/cache/issues",
-                "source": "https://github.com/bytic/cache/tree/2.0.1"
+                "source": "https://github.com/bytic/cache/tree/2.0.2"
             },
-            "time": "2026-11-29T17:16:58+00:00"
+            "time": "2026-12-30T21:23:52+00:00"
         },
         {
             "name": "bytic/collections",
@@ -549,26 +550,30 @@
         },
         {
             "name": "bytic/config",
-            "version": "2.0.1",
+            "version": "2.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/config.git",
-                "reference": "247b4673c20ab1ae49ec4d2fe0585d31d7f08a48"
+                "reference": "972f6da253712eeb4288639c76bf1fcf0598c78e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/config/zipball/247b4673c20ab1ae49ec4d2fe0585d31d7f08a48",
-                "reference": "247b4673c20ab1ae49ec4d2fe0585d31d7f08a48",
+                "url": "https://api.github.com/repos/bytic/config/zipball/972f6da253712eeb4288639c76bf1fcf0598c78e",
+                "reference": "972f6da253712eeb4288639c76bf1fcf0598c78e",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.0",
-                "symfony/config": "^5.0|^6.0|^7.0|^8.0"
+                "symfony/config": "^5.0|^6.0|^7.0|^8.0",
+                "symfony/yaml": "^5.0|^6.0|^7.0|^8.0"
             },
             "require-dev": {
                 "bytic/console": "^1.0|^2.0",
                 "bytic/container": "^0.9|^1.0|^2.0",
                 "phpunit/phpunit": "^9.6"
+            },
+            "suggest": {
+                "ext-dom": "Required to load XML configuration files."
             },
             "type": "library",
             "autoload": {
@@ -593,9 +598,9 @@
             "homepage": "https://github.com/bytic/config",
             "support": {
                 "issues": "https://github.com/bytic/config/issues",
-                "source": "https://github.com/bytic/config/tree/2.0.1"
+                "source": "https://github.com/bytic/config/tree/2.0.2"
             },
-            "time": "2026-11-22T19:22:03+00:00"
+            "time": "2026-12-30T21:23:49+00:00"
         },
         {
             "name": "bytic/console",
@@ -757,12 +762,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/controllers.git",
-                "reference": "c0ac947d84a47a85275b6b3c250bf92273cdee7c"
+                "reference": "53a6d9f6881eb462aeb770f96b6eba8cc0058cb6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/controllers/zipball/c0ac947d84a47a85275b6b3c250bf92273cdee7c",
-                "reference": "c0ac947d84a47a85275b6b3c250bf92273cdee7c",
+                "url": "https://api.github.com/repos/bytic/controllers/zipball/53a6d9f6881eb462aeb770f96b6eba8cc0058cb6",
+                "reference": "53a6d9f6881eb462aeb770f96b6eba8cc0058cb6",
                 "shasum": ""
             },
             "require": {
@@ -809,7 +814,7 @@
                 "issues": "https://github.com/bytic/controllers/issues",
                 "source": "https://github.com/bytic/controllers/tree/claude/project-thread-vecp0w"
             },
-            "time": "2026-12-25T12:13:32+00:00"
+            "time": "2026-12-30T21:14:26+00:00"
         },
         {
             "name": "bytic/controllers-extra",
@@ -868,21 +873,21 @@
         },
         {
             "name": "bytic/cookie",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/cookie.git",
-                "reference": "dad40c68d08cc2eeccb3a3b12bad48a5d03f949d"
+                "reference": "6b81a73add807147bd0d90d2606127f30d59738e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/cookie/zipball/dad40c68d08cc2eeccb3a3b12bad48a5d03f949d",
-                "reference": "dad40c68d08cc2eeccb3a3b12bad48a5d03f949d",
+                "url": "https://api.github.com/repos/bytic/cookie/zipball/6b81a73add807147bd0d90d2606127f30d59738e",
+                "reference": "6b81a73add807147bd0d90d2606127f30d59738e",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.0|^8.0",
-                "symfony/http-foundation": "^5.0|^6.0|^7.0"
+                "symfony/http-foundation": "^5.0|^6.0|^7.0|^8.0"
             },
             "require-dev": {
                 "bytic/phpqatools": "^1.0"
@@ -911,9 +916,9 @@
             "homepage": "https://github.com/bytic/cookie",
             "support": {
                 "issues": "https://github.com/bytic/cookie/issues",
-                "source": "https://github.com/bytic/cookie/tree/1.0.6"
+                "source": "https://github.com/bytic/cookie/tree/1.0.7"
             },
-            "time": "2024-04-22T19:20:47+00:00"
+            "time": "2026-12-30T21:23:47+00:00"
         },
         {
             "name": "bytic/data-objects",
@@ -1133,16 +1138,16 @@
         },
         {
             "name": "bytic/dispatcher",
-            "version": "dev-claude/project-thread-vecp0w",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/dispatcher.git",
-                "reference": "89a586c21bf8dd310d52d67fbb079b97c999e9fc"
+                "reference": "cdc5108a0520e1b9c17ca2fe0a18a06724b546e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/dispatcher/zipball/89a586c21bf8dd310d52d67fbb079b97c999e9fc",
-                "reference": "89a586c21bf8dd310d52d67fbb079b97c999e9fc",
+                "url": "https://api.github.com/repos/bytic/dispatcher/zipball/cdc5108a0520e1b9c17ca2fe0a18a06724b546e0",
+                "reference": "cdc5108a0520e1b9c17ca2fe0a18a06724b546e0",
                 "shasum": ""
             },
             "require": {
@@ -1160,6 +1165,7 @@
             "suggest": {
                 "bytic/controllers": "Required for ByTIC controller integration (^0.9, ^1.0 or ^2.0)"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -1180,9 +1186,9 @@
             "homepage": "https://github.com/bytic/dispatcher",
             "support": {
                 "issues": "https://github.com/bytic/dispatcher/issues",
-                "source": "https://github.com/bytic/dispatcher/tree/claude/project-thread-vecp0w"
+                "source": "https://github.com/bytic/dispatcher/tree/master"
             },
-            "time": "2026-12-25T12:13:27+00:00"
+            "time": "2026-12-30T21:10:23+00:00"
         },
         {
             "name": "bytic/dotenv",
@@ -1418,23 +1424,23 @@
         },
         {
             "name": "bytic/form",
-            "version": "2.0.13",
+            "version": "2.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/form.git",
-                "reference": "aa2eaa7dd31366af002fae866b883cff55f6e2cc"
+                "reference": "da9416fff815d9393792f938193b9221656c50db"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/form/zipball/aa2eaa7dd31366af002fae866b883cff55f6e2cc",
-                "reference": "aa2eaa7dd31366af002fae866b883cff55f6e2cc",
+                "url": "https://api.github.com/repos/bytic/form/zipball/da9416fff815d9393792f938193b9221656c50db",
+                "reference": "da9416fff815d9393792f938193b9221656c50db",
                 "shasum": ""
             },
             "require": {
                 "bytic/locale": "^1.0|^2.0",
                 "ezyang/htmlpurifier": "^4.0",
                 "php": "^8.0",
-                "symfony/form": "^5.0|^6.0|^7.0"
+                "symfony/form": "^5.0|^6.0|^7.0|^8.0"
             },
             "require-dev": {
                 "bytic/controllers": "^1.0|^2.0",
@@ -1469,9 +1475,9 @@
             "homepage": "https://github.com/ByTIC/form",
             "support": {
                 "issues": "https://github.com/bytic/form/issues",
-                "source": "https://github.com/bytic/form/tree/2.0.13"
+                "source": "https://github.com/bytic/form/tree/2.0.14"
             },
-            "time": "2026-03-29T18:06:37+00:00"
+            "time": "2026-12-30T21:23:54+00:00"
         },
         {
             "name": "bytic/framework",
@@ -2433,22 +2439,22 @@
         },
         {
             "name": "bytic/models-smart-properties",
-            "version": "2.0.1",
+            "version": "2.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/models-smart-properties.git",
-                "reference": "91d475c915eceda954c038b30b90a7e4495f37f9"
+                "reference": "7ceb80c2c577c7f78f54f04cae65058027459b7a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/models-smart-properties/zipball/91d475c915eceda954c038b30b90a7e4495f37f9",
-                "reference": "91d475c915eceda954c038b30b90a7e4495f37f9",
+                "url": "https://api.github.com/repos/bytic/models-smart-properties/zipball/7ceb80c2c577c7f78f54f04cae65058027459b7a",
+                "reference": "7ceb80c2c577c7f78f54f04cae65058027459b7a",
                 "shasum": ""
             },
             "require": {
                 "bytic/orm": "^1.0|^2.0",
                 "bytic/utility": "^1.0|^2.0",
-                "symfony/workflow": "^5.2|^6.0|^7.0"
+                "symfony/workflow": "^5.2|^6.0|^7.0|^8.0"
             },
             "require-dev": {
                 "bytic/cache": "^0.9|^1.0|^2.0",
@@ -2480,9 +2486,9 @@
             "homepage": "https://github.com/ByTIC/models-smart-properties",
             "support": {
                 "issues": "https://github.com/bytic/models-smart-properties/issues",
-                "source": "https://github.com/bytic/models-smart-properties/tree/2.0.1"
+                "source": "https://github.com/bytic/models-smart-properties/tree/2.0.2"
             },
-            "time": "2025-12-22T21:35:19+00:00"
+            "time": "2026-12-30T21:24:00+00:00"
         },
         {
             "name": "bytic/money",
@@ -2744,16 +2750,16 @@
         },
         {
             "name": "bytic/notifier",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/notifier.git",
-                "reference": "0d0eb4e6b1abc9fbff4994759c1e961c548bcdad"
+                "reference": "473616a4ea28ce047de205b596a91d95b36ac1d8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/notifier/zipball/0d0eb4e6b1abc9fbff4994759c1e961c548bcdad",
-                "reference": "0d0eb4e6b1abc9fbff4994759c1e961c548bcdad",
+                "url": "https://api.github.com/repos/bytic/notifier/zipball/473616a4ea28ce047de205b596a91d95b36ac1d8",
+                "reference": "473616a4ea28ce047de205b596a91d95b36ac1d8",
                 "shasum": ""
             },
             "require": {
@@ -2762,7 +2768,7 @@
                 "bytic/orm": "^0.9 || ^1.0 || ^2.0",
                 "bytic/package-base": "^1.0 || ^2.0",
                 "php": "^7.2 || ^8.0",
-                "symfony/notifier": "^5.0||^6.0 || ^7.0"
+                "symfony/notifier": "^5.0||^6.0 || ^7.0 || ^8.0"
             },
             "require-dev": {
                 "bytic/application": "^1.0||^2.0",
@@ -2793,9 +2799,9 @@
             "homepage": "https://github.com/bytic/notifier",
             "support": {
                 "issues": "https://github.com/bytic/notifier/issues",
-                "source": "https://github.com/bytic/notifier/tree/2.0.0"
+                "source": "https://github.com/bytic/notifier/tree/2.0.1"
             },
-            "time": "2025-04-05T19:56:45+00:00"
+            "time": "2026-12-30T21:24:03+00:00"
         },
         {
             "name": "bytic/omni-captcha",
@@ -3672,22 +3678,22 @@
         },
         {
             "name": "bytic/validator",
-            "version": "2.0.2",
+            "version": "2.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/validator.git",
-                "reference": "5dd989de9bc0f74744161b16506ca27ac3399bd8"
+                "reference": "0066b78f3973a72e1b907f7d267b2e9f5746bf48"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/validator/zipball/5dd989de9bc0f74744161b16506ca27ac3399bd8",
-                "reference": "5dd989de9bc0f74744161b16506ca27ac3399bd8",
+                "url": "https://api.github.com/repos/bytic/validator/zipball/0066b78f3973a72e1b907f7d267b2e9f5746bf48",
+                "reference": "0066b78f3973a72e1b907f7d267b2e9f5746bf48",
                 "shasum": ""
             },
             "require": {
                 "egulias/email-validator": "^3.0 || ^4.0",
                 "ext-json": "*",
-                "symfony/validator": "^6.0 || ^7.0"
+                "symfony/validator": "^6.0 || ^7.0 || ^8.0"
             },
             "require-dev": {
                 "bytic/phpqatools": "^1.0"
@@ -3714,9 +3720,9 @@
             "description": "Bytic validator",
             "support": {
                 "issues": "https://github.com/bytic/validator/issues",
-                "source": "https://github.com/bytic/validator/tree/2.0.2"
+                "source": "https://github.com/bytic/validator/tree/2.0.3"
             },
-            "time": "2026-04-16T14:02:53+00:00"
+            "time": "2026-12-30T21:23:57+00:00"
         },
         {
             "name": "bytic/view",
@@ -17380,7 +17386,7 @@
     "aliases": [
         {
             "package": "bytic/application",
-            "version": "dev-claude/project-thread-vecp0w",
+            "version": "9999999-dev",
             "alias": "1.0.20",
             "alias_normalized": "1.0.20.0"
         },
@@ -17398,7 +17404,7 @@
         },
         {
             "package": "bytic/dispatcher",
-            "version": "dev-claude/project-thread-vecp0w",
+            "version": "9999999-dev",
             "alias": "2.0.3",
             "alias_normalized": "2.0.3.0"
         },
