@@ -775,12 +775,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/controllers.git",
-                "reference": "05b7f4c60e28426016625e073e9d9969dc3891db"
+                "reference": "445f992a51321465b534453f68a6a3a3e9f0f272"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/controllers/zipball/05b7f4c60e28426016625e073e9d9969dc3891db",
-                "reference": "05b7f4c60e28426016625e073e9d9969dc3891db",
+                "url": "https://api.github.com/repos/bytic/controllers/zipball/445f992a51321465b534453f68a6a3a3e9f0f272",
+                "reference": "445f992a51321465b534453f68a6a3a3e9f0f272",
                 "shasum": ""
             },
             "require": {
@@ -828,7 +828,7 @@
                 "issues": "https://github.com/bytic/controllers/issues",
                 "source": "https://github.com/bytic/controllers/tree/master"
             },
-            "time": "2026-12-30T21:59:03+00:00"
+            "time": "2026-12-30T22:08:23+00:00"
         },
         {
             "name": "bytic/controllers-extra",
