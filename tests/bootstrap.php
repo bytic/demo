@@ -14,14 +14,10 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 $root = dirname(__DIR__);
 $env = ['APP_ENV' => 'test', 'APP_DEBUG' => '1', 'MAIL_MAILER' => 'none', 'DB_DATABASE' => getenv('DB_DATABASE') ?: 'bytic_demo_test'];
 
-// bytic/migrations keeps the first database settings it saw in this file
-$migrationsCache = $root . '/bootstrap/cache/migrations.php';
-@unlink($migrationsCache);
 // variables_order: without the E, .env would win over these values
 foreach ([['migrations:migrate'], ['demo:seed']] as $command) {
     (new Process([PHP_BINARY, '-d', 'variables_order=EGPCS', 'vendor/bin/bytic', ...$command], $root, $env))->mustRun();
 }
-@unlink($migrationsCache);
 
 $socket = stream_socket_server('tcp://127.0.0.1:0');
 $address = stream_socket_get_name($socket, false);

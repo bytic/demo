@@ -68,8 +68,8 @@ The built files are committed. To change them: `npm install && npm run build` (s
 
 ## Package versions
 
-`composer.json` uses the unreleased `dev-*` version of the packages that carry the Symfony integration.
-Each goes back to a normal version number once that package has a new tag.
+All bytic packages are on released versions, except bytic/actions, which has none yet. To move to newer ones:
+`composer update 'bytic/*'`, then run the tests.
 
 ## Troubleshooting
 

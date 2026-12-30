@@ -22,20 +22,6 @@ abstract class AbstractController extends BaseController
     use HasModels;
     use HasForms;
 
-    /**
-     * Only methods written in the controller itself are pages. Without this, the public methods of
-     * the traits above would have a URL too.
-     */
-    protected function validAction($action)
-    {
-        if (!parent::validAction($action)) {
-            return false;
-        }
-        $method = new \ReflectionMethod($this, (string) $action);
-
-        return $method->getFileName() === (new \ReflectionClass($this))->getFileName();
-    }
-
     protected function getViewObject(): View
     {
         $view = new View();
