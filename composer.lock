@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7e783c98d81edb55356fd592bc1d8d0e",
+    "content-hash": "9a110355240fb5df20f43edb6f0a3085",
     "packages": [
         {
             "name": "brick/math",
@@ -173,7 +173,7 @@
         },
         {
             "name": "bytic/application",
-            "version": "dev-master",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/application.git",
@@ -217,7 +217,6 @@
                 "symfony/framework-bundle": "Needed by most Symfony bundles, see the README",
                 "symfony/runtime": "Runs the Symfony-style front controller from stubs/public/index.php"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "files": [
@@ -243,7 +242,7 @@
             "description": "bytic Framework - application package",
             "support": {
                 "issues": "https://github.com/bytic/application/issues",
-                "source": "https://github.com/bytic/application/tree/master"
+                "source": "https://github.com/bytic/application/tree/2.0.0"
             },
             "time": "2026-12-30T21:41:43+00:00"
         },
@@ -605,30 +604,44 @@
         },
         {
             "name": "bytic/console",
-            "version": "1.0.15",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/console.git",
-                "reference": "a206bfd793bc400340454e66edd73cec4aa1e003"
+                "reference": "a7b65eedfa5275809ed459a0c859bfe0f6cc5b71"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/console/zipball/a206bfd793bc400340454e66edd73cec4aa1e003",
-                "reference": "a206bfd793bc400340454e66edd73cec4aa1e003",
+                "url": "https://api.github.com/repos/bytic/console/zipball/a7b65eedfa5275809ed459a0c859bfe0f6cc5b71",
+                "reference": "a7b65eedfa5275809ed459a0c859bfe0f6cc5b71",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.0",
-                "symfony/console": "^5.0|^6.0|^7.0|^8.0",
-                "symfony/process": "^5.0|^6.0|^7.0|^8.0"
+                "bytic/config": "^2.0",
+                "bytic/http": "^2.0.7",
+                "bytic/utility": "^1.0.92",
+                "composer-runtime-api": "^2.0",
+                "php": "^8.2",
+                "psr/container": "^1.1 || ^2.0",
+                "symfony/console": "^6.0 || ^7.0 || ^8.0",
+                "symfony/deprecation-contracts": "^2.5 || ^3.0",
+                "symfony/finder": "^6.0 || ^7.0 || ^8.0",
+                "symfony/process": "^6.0 || ^7.0 || ^8.0"
+            },
+            "conflict": {
+                "psr/http-message": "<1.1"
             },
             "require-dev": {
-                "bytic/application": "^0.9|^1.0",
-                "bytic/container": "^0.9|^1.0|^2.0",
-                "bytic/dispatcher": "^0.9|^1.0",
+                "bytic/application": "^1.0 || ^2.0",
+                "bytic/container": "^1.0 || ^2.0",
+                "bytic/dispatcher": "^1.0 || ^2.0",
                 "bytic/phpqatools": "^1.0",
-                "bytic/router": "^0.9|^1.0",
-                "bytic/staging": "^0.9|^1.0"
+                "bytic/router": "^1.0 || ^2.0",
+                "bytic/staging": "^1.0 || ^2.0",
+                "friendsofphp/php-cs-fixer": "^3.0",
+                "mockery/mockery": "^1.6",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^11.5"
             },
             "bin": [
                 "bin/bytic"
@@ -652,9 +665,9 @@
             "description": "ByTIC Console package.",
             "support": {
                 "issues": "https://github.com/bytic/console/issues",
-                "source": "https://github.com/bytic/console/tree/1.0.15"
+                "source": "https://github.com/bytic/console/tree/2.0.0"
             },
-            "time": "2026-06-14T14:31:51+00:00"
+            "time": "2026-12-30T21:41:41+00:00"
         },
         {
             "name": "bytic/container",
@@ -2379,33 +2392,28 @@
         },
         {
             "name": "bytic/migrations",
-            "version": "0.13.4",
+            "version": "0.13.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/migrations.git",
-                "reference": "b4a38c0e00043d95abf2d19fb585a677798629be"
+                "reference": "573ef6a909109447f582ae626f4f4958b4085e6a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/migrations/zipball/b4a38c0e00043d95abf2d19fb585a677798629be",
-                "reference": "b4a38c0e00043d95abf2d19fb585a677798629be",
+                "url": "https://api.github.com/repos/bytic/migrations/zipball/573ef6a909109447f582ae626f4f4958b4085e6a",
+                "reference": "573ef6a909109447f582ae626f4f4958b4085e6a",
                 "shasum": ""
             },
             "require": {
-                "bytic/config": "^2.0",
-                "bytic/console": "^1.0",
-                "bytic/container": "^2.0",
-                "bytic/dotenv": "^4.0",
-                "php": "^8.1",
-                "robmorgan/phinx": "^0.16.12",
-                "symfony/console": "^6.4|^7.0|^8.0",
-                "symfony/dotenv": "^6.4|^7.0|^8.0"
+                "bytic/config": "^0.9|^1.0|^2.0",
+                "bytic/console": "^0.9|^1.0|^2.0",
+                "bytic/container": "^0.9|^1.0|^2.0",
+                "bytic/dotenv": "^4.0|^5.0",
+                "robmorgan/phinx": "~0.13|~0.14|~0.15|~0.16"
             },
             "require-dev": {
-                "bytic/deployer-recipies": "^7.0|^8.0",
-                "mockery/mockery": "^1.6",
-                "phpunit/phpunit": "^10.5|^11.0|^12.0|^13.0",
-                "symfony/process": "^6.4|^7.0|^8.0"
+                "bytic/deployer-recipies": "^6.0|^7.0",
+                "bytic/phpqatools": "^1.0"
             },
             "type": "library",
             "autoload": {
@@ -2429,9 +2437,9 @@
             "description": "Bytic migrations",
             "support": {
                 "issues": "https://github.com/bytic/migrations/issues",
-                "source": "https://github.com/bytic/migrations/tree/0.13.4"
+                "source": "https://github.com/bytic/migrations/tree/0.13.3"
             },
-            "time": "2026-12-09T22:05:44+00:00"
+            "time": "2026-02-22T19:59:27+00:00"
         },
         {
             "name": "bytic/models-smart-properties",
@@ -17379,12 +17387,6 @@
     ],
     "aliases": [
         {
-            "package": "bytic/application",
-            "version": "9999999-dev",
-            "alias": "1.0.20",
-            "alias_normalized": "1.0.20.0"
-        },
-        {
             "package": "bytic/controllers",
             "version": "dev-claude/project-thread-vecp0w",
             "alias": "2.0.5",
@@ -17393,7 +17395,6 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
-        "bytic/application": 20,
         "bytic/controllers": 20
     },
     "prefer-stable": true,

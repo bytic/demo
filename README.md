@@ -46,7 +46,13 @@ Open <http://127.0.0.1:8000>. Every demo account has the password `kitten`:
 | Commands | `src/Console/` |
 | Texts | `translations/en/` |
 
-After changing `config/packages/`, delete `storage/cache/symfony`.
+The Symfony commands work in the bytic console too:
+
+```bash
+php vendor/bin/bytic debug:router         # all routes, of the modules and of the Symfony controllers
+php vendor/bin/bytic cache:clear          # after changing config/packages/
+php vendor/bin/bytic debug:container
+```
 
 ## Tests
 
