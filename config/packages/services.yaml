@@ -1,0 +1,17 @@
+# Classes that Symfony builds and autowires. ByTIC controllers, models and forms are left out: the
+# ByTIC dispatcher and ORM create those.
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\Controller\:
+        resource: '../../src/Controller/'
+
+    App\EventSubscriber\:
+        resource: '../../src/EventSubscriber/'
+
+    # bytic/http reports exceptions to the service "log"
+    log:
+        alias: logger
+        public: true
