@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\EventSubscriber;
 
 use App\Http\ErrorPage;
-use App\Http\ResponseException;
 use App\Security\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -30,13 +29,6 @@ final class ExceptionSubscriber implements EventSubscriberInterface
     public function onException(ExceptionEvent $event): void
     {
         $exception = $event->getThrowable();
-
-        if ($exception instanceof ResponseException) {
-            $event->allowCustomResponseCode();
-            $event->setResponse($exception->response);
-
-            return;
-        }
 
         if ($exception instanceof AccessDeniedException && app(Security::class)->user() === null) {
             $event->allowCustomResponseCode();

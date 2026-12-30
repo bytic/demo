@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace App\Modules;
 
-use App\Http\ResponseException;
 use App\Support\ViewFunctions;
 use ByTIC\Controllers\Behaviors\HasForms;
 use ByTIC\Controllers\Behaviors\HasModels;
 use Nip\Controllers\AbstractController as BaseController;
 use Nip\Controllers\Traits\HasViewTrait;
 use Nip\View\View;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 
 /**
  * The bytic controller with Symfony's helper methods, plus views and models.
@@ -28,28 +26,6 @@ abstract class AbstractController extends BaseController
         ViewFunctions::register($view);
 
         return $view;
-    }
-
-    /**
-     * As in Symfony, the first argument names the template: "view" is posts/view in the posts
-     * controller. The version of bytic/controllers ignores it, and prints the page instead of returning it.
-     */
-    protected function renderView(string $view, array $parameters = []): string
-    {
-        $engine = $this->getView();
-        $this->populateView($engine);
-        $engine->with($parameters);
-        $engine->setBlock('content', str_contains($view, '/') ? $view : $this->getName() . '/' . $view);
-
-        return (string) $engine->load($this->getLayoutPath(), [], true);
-    }
-
-    /**
-     * bytic/controllers sends the header and exits. This version lets the kernel finish the request.
-     */
-    protected function redirect($url, $code = null): never
-    {
-        throw new ResponseException(new RedirectResponse($url, (int) ($code ?: 302)));
     }
 
     /**

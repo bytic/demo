@@ -39,7 +39,7 @@ class PostsController extends AbstractController
         );
         $paginator->count();
         $this->getView()->Paginator()->setPaginator($paginator)->setURL(
-            $this->generateUrl('frontend.posts.', array_filter(['tag' => $tagName, 'q' => $search], 'strlen'))
+            $this->generateUrl('frontend.posts.index', array_filter(['tag' => $tagName, 'q' => $search], 'strlen'))
         );
 
         return $this->render('index', [
