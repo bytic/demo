@@ -40,6 +40,9 @@ final class SecurityTest extends WebTestCase
         self::assertSame('/blog', $this->browser->getInternalResponse()->getHeader('Location'));
     }
 
+    /**
+     * @return array<array<mixed>>
+     */
     public static function foreignTargets(): array
     {
         return [['https://example.com/'], ['//example.com'], ['/\\example.com'], ["/\t/example.com"]];

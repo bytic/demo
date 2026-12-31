@@ -1,8 +1,8 @@
 {
   "name": "bytic/demo",
-  "type": "project",
   "description": "ByTIC demo application: a blog with a frontend module and an admin module",
   "license": "MIT",
+  "type": "project",
   "require": {
     "php": "^8.2",
     "ext-pdo": "*",
@@ -23,12 +23,18 @@
     "symfony/yaml": "^7.4"
   },
   "require-dev": {
+    "bytic/phpqatools": "^1.0",
     "phpunit/phpunit": "^11.5",
     "symfony/browser-kit": "^7.4",
     "symfony/css-selector": "^7.4",
     "symfony/dom-crawler": "^7.4",
     "symfony/http-client": "^7.4"
   },
+  "replace": {
+    "roave/security-advisories": "dev-latest"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
   "autoload": {
     "psr-4": {
       "App\\": "src/"
@@ -39,12 +45,14 @@
       "App\\Tests\\": "tests/"
     }
   },
-  "minimum-stability": "dev",
-  "prefer-stable": true,
   "config": {
-    "sort-packages": true,
     "allow-plugins": {
+      "bytic/phpqatools": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "ergebnis/composer-normalize": true,
+      "phpstan/extension-installer": true,
       "symfony/runtime": true
-    }
+    },
+    "sort-packages": true
   }
 }

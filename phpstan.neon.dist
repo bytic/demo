@@ -1,0 +1,25 @@
+includes:
+    - vendor/bytic/phpqaconfig/rules/phpstan/phpstan.neon.dist
+
+parameters:
+    paths:
+        - src
+        - tests
+    excludePaths:
+        # Templates get their variables from the controllers
+        - src/Modules/*/views/*
+    stubFiles:
+        - tools/phpstan/bytic.stub
+    dynamicConstantNames:
+        - TEST_ENV
+    bootstrapFiles:
+        - tools/phpstan/constants.php
+    ignoreErrors:
+        # The next ones come from the PHPDoc of the bytic packages, not from this code
+        - '#^Method Nip\\Database\\Query\\AbstractQuery::order\(\) invoked with 1 parameter, 0 required#'
+        - '#^Parameter \#2 \$label of method Nip\\Form\\AbstractForm::addButton\(\) expects bool#'
+        - '#^Return type \(void\) of method App\\Forms\\.+::initialize\(\) should be compatible with return type#'
+        - '#^Parameter \#1 \$notification of method App\\Models\\Users\\User::notify\(\) expects ByTIC\\Notifications\\Notification#'
+        - '#^Call to an undefined method ByTIC\\AdminBase\\Widgets\\Cards\\Card::setValue\(\)#'
+        - '#^Cannot call method with\(\) on null#'
+        - '#on an unknown class Nip\\View\\Extensions\\Helpers\\Helpers\\View\\Paginator#'

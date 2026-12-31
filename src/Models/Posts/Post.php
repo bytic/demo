@@ -11,23 +11,25 @@ use ByTIC\Common\Records\Record;
 use ByTIC\DataObjects\Behaviors\Timestampable\TimestampableTrait;
 
 /**
- * @property int $id
- * @property int $id_user
+ * @property int    $id
+ * @property int    $id_user
  * @property string $title
  * @property string $slug
  * @property string $summary
  * @property string $content
  * @property string $published_at
  *
- * @method User|null getUser()
+ * @method User|null              getUser()
  * @method iterable<Comment>|null getComments()
- * @method iterable<Tag>|null getTags()
+ * @method iterable<Tag>|null     getTags()
  */
 class Post extends Record
 {
     use TimestampableTrait;
 
+    /** @var string[] */
     protected static $createTimestamps = ['created'];
+    /** @var string[] */
     protected static $updateTimestamps = ['modified'];
 
     public function getName(): string
@@ -42,6 +44,12 @@ class Post extends Record
 
     /**
      * The blog uses the slug in its URLs, the admin the id.
+     *
+     * @param string               $action
+     * @param array<string, mixed> $params
+     * @param string|null          $module
+     *
+     * @return array<string, mixed>
      */
     public function injectURLParams($action, $params, $module = null)
     {

@@ -22,7 +22,7 @@ final class PostVoter extends Voter
 
     protected function supports(string $attribute, mixed $subject): bool
     {
-        return $subject instanceof Post && in_array($attribute, [self::EDIT, self::DELETE], true);
+        return $subject instanceof Post && \in_array($attribute, [self::EDIT, self::DELETE], true);
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool

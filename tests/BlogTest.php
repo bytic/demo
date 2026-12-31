@@ -18,6 +18,9 @@ final class BlogTest extends WebTestCase
         $this->assertStatus(200);
     }
 
+    /**
+     * @return array<array<mixed>>
+     */
     public static function publicPages(): array
     {
         return array_map(static fn ($path) => [$path], ['/', '/blog', self::POST, '/login', '/blog/rss.xml', '/api/posts', '/health']);
@@ -30,6 +33,9 @@ final class BlogTest extends WebTestCase
         $this->assertStatus(404);
     }
 
+    /**
+     * @return array<array<mixed>>
+     */
     public static function missingPages(): array
     {
         return array_map(static fn ($path) => [$path], ['/nope', '/blog/posts/nope', '/blog?tag=nope', '/api/posts/nope', '/api/nope']);
@@ -77,7 +83,7 @@ final class BlogTest extends WebTestCase
         self::assertStringContainsString('Use App\\Models & "quotes" <script>alert(1)</script>', $crawler->filter('.comment')->last()->text());
         self::assertCount(0, $crawler->filter('.comment script, .comment a[href^=javascript]'));
 
-        $log = file_get_contents(dirname(__DIR__) . '/storage/logs/test-' . date('Y-m-d') . '.log');
+        $log = file_get_contents(\dirname(__DIR__) . '/storage/logs/test-' . date('Y-m-d') . '.log');
         self::assertStringContainsString('Comment notification not sent: MAIL_MAILER is none.', $log);
     }
 
@@ -102,20 +108,20 @@ final class BlogTest extends WebTestCase
     public function testApi(): void
     {
         $this->get('/api/posts?limit=2');
-        $data = json_decode($this->browser->getInternalResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+        $data = json_decode($this->browser->getInternalResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
         self::assertCount(2, $data['posts']);
         self::assertSame(['bytic', 'symfony'], $data['posts'][0]['tags']);
     }
 
     public function testDigestCommand(): void
     {
-        $process = new Process([PHP_BINARY, '-d', 'variables_order=EGPCS', 'vendor/bin/bytic', 'demo:digest'], dirname(__DIR__), TEST_ENV);
+        $process = new Process([\PHP_BINARY, '-d', 'variables_order=EGPCS', 'vendor/bin/bytic', 'demo:digest'], \dirname(__DIR__), TEST_ENV);
         self::assertMatchesRegularExpression('/^\d+ new comments? in the last day\.$/m', $process->mustRun()->getOutput());
     }
 
     public function testDigestIsScheduled(): void
     {
-        $process = new Process([PHP_BINARY, '-d', 'variables_order=EGPCS', 'vendor/bin/bytic', 'debug:scheduler'], dirname(__DIR__), TEST_ENV);
+        $process = new Process([\PHP_BINARY, '-d', 'variables_order=EGPCS', 'vendor/bin/bytic', 'debug:scheduler'], \dirname(__DIR__), TEST_ENV);
         self::assertStringContainsString('0 7 * * *', $process->mustRun()->getOutput());
     }
 }

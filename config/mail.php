@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     // "none" only writes to the log. bytic/mail has no such mailer: CommentNotificationSubscriber checks it.
     'default' => env('MAIL_MAILER', 'none'),

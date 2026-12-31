@@ -7,9 +7,11 @@ namespace App\Models\Posts;
 use App\Models\Tags\Tag;
 use ByTIC\Common\Records\Records;
 use ByTIC\DataObjects\Behaviors\Timestampable\TimestampableManagerTrait;
+use Nip\Database\Query\Select;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 
 /**
+ * @method Post      getNew($data = [])
  * @method Post|null findOne($id)
  * @method Post|null findOneBySlug(string $slug)
  */
@@ -19,7 +21,7 @@ class Posts extends Records
 
     public const PAGE_SIZE = 5;
 
-    protected function initRelations()
+    protected function initRelations(): void
     {
         parent::initRelations();
         $this->belongsTo('User');
@@ -30,12 +32,12 @@ class Posts extends Records
     /**
      * Posts visible to visitors, newest first.
      */
-    public function newPublishedQuery(?Tag $tag = null, string $search = '')
+    public function newPublishedQuery(?Tag $tag = null, string $search = ''): Select
     {
         $query = $this->paramsToQuery();
         $query->where('`posts`.`published_at` <= ?', date('Y-m-d H:i:s'));
 
-        if ($tag !== null) {
+        if (null !== $tag) {
             $query->where('`posts`.`id` IN (SELECT `id_post` FROM `posts_tags` WHERE `id_tag` = ?)', $tag->id);
         }
         foreach (array_filter(explode(' ', $search), static fn (string $term) => mb_strlen($term) > 1) as $term) {
@@ -52,14 +54,17 @@ class Posts extends Records
     {
         $base = (new AsciiSlugger())->slug($title)->lower()->truncate(190)->trim('-')->toString() ?: 'post';
         $slug = $base;
-        for ($i = 2; ($found = $this->findOneBySlug($slug)) && (int) $found->id !== $exceptId; $i++) {
+        for ($i = 2; ($found = $this->findOneBySlug($slug)) && (int) $found->id !== $exceptId; ++$i) {
             $slug = $base . '-' . $i;
         }
 
         return $slug;
     }
 
-    protected function hasAndBelongsToMany(string $name, array $params = [])
+    /**
+     * @param array<string, mixed> $params
+     */
+    protected function hasAndBelongsToMany(string $name, array $params = []): mixed
     {
         return $this->HABTM($name, $params);
     }

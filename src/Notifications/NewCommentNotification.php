@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Notifications;
 
 use App\Models\Comments\Comment;
+use App\Models\Users\User;
 use ByTIC\Notifications\Notification;
 use Symfony\Component\Notifier\Notification\Notification as SymfonyNotification;
 
@@ -17,11 +18,19 @@ final class NewCommentNotification extends Notification
     {
     }
 
+    /**
+     * @param User $notifiable
+     *
+     * @return string[]
+     */
     public function via($notifiable): array
     {
         return ['email'];
     }
 
+    /**
+     * @param User $notifiable
+     */
     public function toSymfony($notifiable): SymfonyNotification
     {
         $post = $this->comment->getPost();

@@ -10,6 +10,9 @@ use Nip\Records\Locator\ModelLocator;
 
 final class AppServiceProvider extends AbstractServiceProvider implements BootableServiceProviderInterface
 {
+    /**
+     * @return string[]
+     */
     public function provides(): array
     {
         return [];

@@ -10,9 +10,9 @@ use ByTIC\Common\Records\Record;
 use ByTIC\DataObjects\Behaviors\Timestampable\TimestampableTrait;
 
 /**
- * @property int $id
- * @property int $id_post
- * @property int $id_user
+ * @property int    $id
+ * @property int    $id_post
+ * @property int    $id_user
  * @property string $content
  * @property string $created
  *
@@ -23,7 +23,9 @@ class Comment extends Record
 {
     use TimestampableTrait;
 
+    /** @var string[] */
     protected static $createTimestamps = ['created'];
+    /** @var string[] */
     protected static $updateTimestamps = [];
 
     public function getName(): string
