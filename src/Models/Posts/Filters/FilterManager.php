@@ -11,7 +11,7 @@ use ByTIC\Common\Records\Filters\PlainTextFilter;
  */
 class FilterManager extends \Nip\Records\Filters\FilterManager
 {
-    public function init()
+    public function init(): void
     {
         $this->addFilter((new PlainTextFilter())->setField('title'));
         $this->addFilter((new \Nip\Records\Filters\Column\BasicFilter())->setField('id_user'));

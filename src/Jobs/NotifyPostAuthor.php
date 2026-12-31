@@ -21,7 +21,7 @@ final class NotifyPostAuthor
             // Deleted before the worker got to it
             return;
         }
-        if (config('mail.default') === 'none') {
+        if ('none' === config('mail.default')) {
             app('log')->info('Comment notification not sent: MAIL_MAILER is none.', ['comment' => $commentId]);
 
             return;

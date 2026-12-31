@@ -89,7 +89,7 @@ final class BlogFixtures
             $post->insert();
             $tags->syncPost($post, $tagNames);
 
-            foreach (array_slice(self::COMMENTS, 0, $i % 4) as $text) {
+            foreach (\array_slice(self::COMMENTS, 0, $i % 4) as $text) {
                 $comments->getNew()->fill(['id_post' => $post->id, 'id_user' => $people[2]->id, 'content' => $text])->insert();
             }
         }

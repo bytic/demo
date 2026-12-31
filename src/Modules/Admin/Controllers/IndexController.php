@@ -24,10 +24,10 @@ class IndexController extends AbstractAdminController
             ] as [$title, $manager, $icon, $url]
         ) {
             $cards[] = CardStats::make()
-                ->withTitle($title)
-                ->withIcon('<i class="fa ' . $icon . '"></i>')
                 ->setValue(ModelLocator::get($manager)->count())
-                ->setUrl($url);
+                ->setUrl($url)
+                ->withTitle($title)
+                ->withIcon('<i class="fa ' . $icon . '"></i>');
         }
 
         $comments = ModelLocator::get(Comments::class);

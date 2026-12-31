@@ -56,7 +56,7 @@ final class PostApiController
             $item->link = $url . '/blog/posts/' . $post->slug;
             $item->guid = $url . '/blog/posts/' . $post->slug;
             $item->description = $post->summary;
-            $item->pubDate = date(DATE_RSS, strtotime($post->published_at));
+            $item->pubDate = date(\DATE_RSS, strtotime($post->published_at));
         }
 
         return new Response($rss->asXML(), 200, ['Content-Type' => 'application/rss+xml; charset=UTF-8']);
@@ -75,6 +75,9 @@ final class PostApiController
         return ModelLocator::get(Posts::class);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function toArray(Post $post): array
     {
         return [
@@ -83,7 +86,7 @@ final class PostApiController
             'summary' => $post->summary,
             'author' => $post->getUser()->getName(),
             'tags' => $post->getTagNames(),
-            'publishedAt' => date(DATE_ATOM, strtotime($post->published_at)),
+            'publishedAt' => date(\DATE_ATOM, strtotime($post->published_at)),
         ];
     }
 }

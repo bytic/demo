@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * Routes of the bytic modules. The Symfony controllers in src/Controller/ have their routes as attributes.
  *

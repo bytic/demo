@@ -7,7 +7,7 @@ namespace App\Models\Tags;
 use ByTIC\Common\Records\Record;
 
 /**
- * @property int $id
+ * @property int    $id
  * @property string $name
  */
 class Tag extends Record

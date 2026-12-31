@@ -10,7 +10,7 @@ use ByTIC\Common\Records\Record;
 use ByTIC\Notifications\Notifiable;
 
 /**
- * @property int $id
+ * @property int    $id
  * @property string $first_name
  * @property string $last_name
  * @property string $email
@@ -33,7 +33,7 @@ class User extends Record implements UserInterface
 
     public function hasRole($role): bool
     {
-        return in_array($role, $this->getRoles(), true);
+        return \in_array($role, $this->getRoles(), true);
     }
 
     public function isAdmin(): bool

@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 namespace App\Forms\Posts;
 
+use App\Models\Posts\Post;
+use App\Models\Posts\Posts;
 use App\Models\Tags\Tags;
 use ByTIC\Common\Forms\AbstractModelForm;
 use Nip\Records\Locator\ModelLocator;
 
+/**
+ * @method Post  getModel()
+ * @method Posts getModelManager()
+ */
 class DetailsForm extends AbstractModelForm
 {
     public function initialize(): void
@@ -26,7 +32,7 @@ class DetailsForm extends AbstractModelForm
         $this->getButton('save')->addClass('btn', 'btn-primary');
     }
 
-    protected function getDataFromModel()
+    protected function getDataFromModel(): void
     {
         parent::getDataFromModel();
         $post = $this->getModel();
@@ -45,7 +51,7 @@ class DetailsForm extends AbstractModelForm
                 $this->addInputModelError($name, 'too_long', ['max' => $max]);
             }
         }
-        if ($this->text('published_at') !== '' && !strtotime($this->text('published_at'))) {
+        if ('' !== $this->text('published_at') && !strtotime($this->text('published_at'))) {
             $this->addInputModelError('published_at', 'date');
         }
         foreach ($this->tagNames() as $name) {
@@ -55,17 +61,17 @@ class DetailsForm extends AbstractModelForm
         }
     }
 
-    public function saveToModel()
+    public function saveToModel(): void
     {
         $post = $this->getModel();
         // Before the new values are set: finding a record again puts back the values of the database
-        $slug = $post->getManager()->uniqueSlug($this->text('title'), (int) $post->id);
+        $slug = $this->getModelManager()->uniqueSlug($this->text('title'), (int) $post->id);
         parent::saveToModel();
         $post->slug = $slug;
         $post->published_at = date('Y-m-d H:i:s', strtotime($this->text('published_at')));
     }
 
-    public function saveModel()
+    public function saveModel(): void
     {
         parent::saveModel();
         ModelLocator::get(Tags::class)->syncPost($this->getModel(), $this->tagNames());

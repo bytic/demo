@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'modules' => ['admin', 'frontend'],
     'defaults' => ['module' => 'frontend', 'section' => 'main'],

@@ -7,11 +7,14 @@ namespace App\Models\Comments;
 use ByTIC\Common\Records\Records;
 use ByTIC\DataObjects\Behaviors\Timestampable\TimestampableManagerTrait;
 
+/**
+ * @method Comment getNew($data = [])
+ */
 class Comments extends Records
 {
     use TimestampableManagerTrait;
 
-    protected function initRelations()
+    protected function initRelations(): void
     {
         parent::initRelations();
         $this->belongsTo('User');

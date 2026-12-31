@@ -11,6 +11,7 @@ use App\Security\PostVoter;
 
 /**
  * @method Posts getModelManager()
+ * @method Post  getModelFromRequest()
  */
 class PostsController extends AbstractAdminController
 {

@@ -27,12 +27,12 @@ class DailyDigestCommand extends Command
     {
         $comments = ModelLocator::get(Comments::class);
         $query = $comments->newQuery()->where('`created` >= ?', date('Y-m-d H:i:s', strtotime('-1 day')));
-        $count = count($comments->findByQuery($query));
-        $text = $count . ' new ' . ($count === 1 ? 'comment' : 'comments') . ' in the last day';
+        $count = \count($comments->findByQuery($query));
+        $text = $count . ' new ' . (1 === $count ? 'comment' : 'comments') . ' in the last day';
         app('log')->info('Daily digest: ' . $text . '.');
         $output->writeln($text . '.');
 
-        if ($count === 0 || config('mail.default') === 'none') {
+        if (0 === $count || 'none' === config('mail.default')) {
             return self::SUCCESS;
         }
         /** @var User $user */

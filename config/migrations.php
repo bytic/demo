@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'paths' => [
         'migrations' => dirname(__DIR__) . '/database/migrations',

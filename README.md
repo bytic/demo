@@ -6,7 +6,7 @@ the bytic modules, ORM, forms and admin on the other, in one application.
 
 ## Requirements
 
-- PHP 8.2 or newer with `pdo_mysql` (tested on 8.3)
+- PHP 8.3 or newer with `pdo_mysql` (tested on 8.3 and 8.4)
 - MySQL or MariaDB. `docker compose up -d` starts one with the right databases and user.
 - Composer. Node is only needed to change the look of the admin.
 
@@ -89,11 +89,28 @@ vendor/bin/phpunit
 
 They fill the database `bytic_demo_test` and start their own web server.
 
+## Code quality
+
+[bytic/phpqatools](https://github.com/bytic/phpqatools) brings the tools, and bytic/phpqaconfig their shared rules.
+
+```bash
+composer bytic:ci        # everything that GitHub checks: composer.json, code style, PHPStan
+composer bytic:fix       # corrects the code style
+composer bytic:phpstan   # only PHPStan
+```
+
+The settings are in `.php-cs-fixer.dist.php` and `phpstan.neon.dist`. `tools/phpstan/bytic.stub` describes types that the
+bytic packages do not declare yet. `replace` in `composer.json` leaves out roave/security-advisories, which refuses to
+install on any PHP that is not the newest patch version; Composer reports insecure packages itself.
+
 ## Admin assets
 
 The built files are committed. To change them: `npm install && npm run build` (sources: `assets/`).
 
 ## Package versions
+
+`composer.json` only lists the packages that bytic/framework and bytic/common do not bring, and the Symfony packages that the
+code uses directly. `composer show 'bytic/*'` lists all of them.
 
 All bytic packages are on released versions, except bytic/actions, which has none yet. To move to newer ones:
 `composer update 'bytic/*'`, then run the tests.

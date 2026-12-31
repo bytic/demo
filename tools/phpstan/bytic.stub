@@ -1,0 +1,54 @@
+<?php
+
+// Types that the bytic packages do not declare yet. PHPStan reads this file, PHP never does.
+
+namespace Nip\Records\AbstractModels;
+
+abstract class RecordManager
+{
+}
+
+namespace Nip\Records\Locator;
+
+class ModelLocator
+{
+    /**
+     * @template T of \Nip\Records\AbstractModels\RecordManager
+     *
+     * @param class-string<T>|string $alias
+     *
+     * @return ($alias is class-string<T> ? T : \Nip\Records\AbstractModels\RecordManager)
+     */
+    public static function get($alias)
+    {
+    }
+}
+
+namespace Nip\Database\Query;
+
+abstract class AbstractQuery
+{
+    /**
+     * @param mixed $string
+     * @param mixed $values
+     *
+     * @return $this
+     */
+    public function where($string, $values = [])
+    {
+    }
+}
+
+namespace Nip\Records\Navigator\Pagination;
+
+abstract class AbstractPaginator
+{
+    /**
+     * @param int|false $page
+     *
+     * @return $this
+     */
+    public function setPage($page = false)
+    {
+    }
+}

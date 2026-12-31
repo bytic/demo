@@ -30,7 +30,7 @@ final class ExceptionSubscriber implements EventSubscriberInterface
     {
         $exception = $event->getThrowable();
 
-        if ($exception instanceof AccessDeniedException && app(LoginManager::class)->user() === null) {
+        if ($exception instanceof AccessDeniedException && null === app(LoginManager::class)->user()) {
             $event->allowCustomResponseCode();
             $event->setResponse(new RedirectResponse(app('router')->generate('frontend.security.login', [
                 'target' => $event->getRequest()->isMethod('GET') ? $event->getRequest()->getRequestUri() : null,

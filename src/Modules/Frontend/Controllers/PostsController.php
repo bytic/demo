@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Frontend\Controllers;
 
 use App\Event\CommentCreatedEvent;
+use App\Models\Comments\Comment;
 use App\Models\Comments\Comments;
 use App\Models\Posts\Post;
 use App\Models\Posts\Posts;
@@ -28,8 +29,8 @@ class PostsController extends AbstractController
         $query = $this->getRequest()->query;
         $tagName = $query->getString('tag');
         $search = trim($query->getString('q'));
-        $tag = $tagName === '' ? null : ModelLocator::get(Tags::class)->findOneByName($tagName);
-        if ($tagName !== '' && !$tag) {
+        $tag = '' === $tagName ? null : ModelLocator::get(Tags::class)->findOneByName($tagName);
+        if ('' !== $tagName && !$tag) {
             throw $this->createNotFoundException('Unknown tag.');
         }
 
@@ -41,7 +42,7 @@ class PostsController extends AbstractController
         );
         $paginator->count();
         $this->getView()->Paginator()->setPaginator($paginator)->setURL(
-            $this->generateUrl('frontend.posts.index', array_filter(['tag' => $tagName, 'q' => $search], 'strlen'))
+            $this->generateUrl('frontend.posts.index', array_filter(['tag' => $tagName, 'q' => $search], static fn (string $value) => '' !== $value))
         );
 
         return $this->render('index', [
@@ -69,7 +70,9 @@ class PostsController extends AbstractController
             return $this->renderPost($post, $form, 422);
         }
 
-        event(new CommentCreatedEvent($form->getModel()));
+        /** @var Comment $comment */
+        $comment = $form->getModel();
+        event(new CommentCreatedEvent($comment));
         $this->addFlash('success', 'Your comment is published.');
 
         return $this->redirectResponse($post->getURL() . '#comments', 303);
