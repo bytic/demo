@@ -14,6 +14,9 @@ return [
     'providers' => DefaultProviders::with([
         ByTIC\AdminBase\AdminBaseServiceProvider::class,
         ByTIC\Common\CommonServiceProvider::class,
+        ByTIC\Queue\QueueServiceProvider::class,
+        ByTIC\Notifications\NotificationServiceProvider::class,
+        Bytic\Scheduler\SchedulerServiceProvider::class,
         App\AppServiceProvider::class,
     ]),
 ];

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Process\Process;
 
 final class BlogTest extends WebTestCase
 {
@@ -104,5 +105,17 @@ final class BlogTest extends WebTestCase
         $data = json_decode($this->browser->getInternalResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
         self::assertCount(2, $data['posts']);
         self::assertSame(['bytic', 'symfony'], $data['posts'][0]['tags']);
+    }
+
+    public function testDigestCommand(): void
+    {
+        $process = new Process([PHP_BINARY, '-d', 'variables_order=EGPCS', 'vendor/bin/bytic', 'demo:digest'], dirname(__DIR__), TEST_ENV);
+        self::assertMatchesRegularExpression('/^\d+ new comments? in the last day\.$/m', $process->mustRun()->getOutput());
+    }
+
+    public function testDigestIsScheduled(): void
+    {
+        $process = new Process([PHP_BINARY, '-d', 'variables_order=EGPCS', 'vendor/bin/bytic', 'debug:scheduler'], dirname(__DIR__), TEST_ENV);
+        self::assertStringContainsString('0 7 * * *', $process->mustRun()->getOutput());
     }
 }
