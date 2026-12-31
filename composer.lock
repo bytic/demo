@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4a3927c70d74b12c7eff79d8ce61e50c",
+    "content-hash": "52e42f2610d623fbba0c6ac34defe39f",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -2755,16 +2755,16 @@
         },
         {
             "name": "bytic/mvc",
-            "version": "1.0.19",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/mvc.git",
-                "reference": "aaf78f2385b90f43d5fa3383d79b8afd4451bcb0"
+                "reference": "366c73a443413573c980bc1079a69c1cb087f8e3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/mvc/zipball/aaf78f2385b90f43d5fa3383d79b8afd4451bcb0",
-                "reference": "aaf78f2385b90f43d5fa3383d79b8afd4451bcb0",
+                "url": "https://api.github.com/repos/bytic/mvc/zipball/366c73a443413573c980bc1079a69c1cb087f8e3",
+                "reference": "366c73a443413573c980bc1079a69c1cb087f8e3",
                 "shasum": ""
             },
             "require": {
@@ -2804,9 +2804,9 @@
             "description": "Php Framework",
             "support": {
                 "issues": "https://github.com/bytic/mvc/issues",
-                "source": "https://github.com/bytic/mvc/tree/1.0.19"
+                "source": "https://github.com/bytic/mvc/tree/2.0.0"
             },
-            "time": "2024-05-03T16:31:35+00:00"
+            "time": "2026-12-31T10:42:39+00:00"
         },
         {
             "name": "bytic/namefy",
