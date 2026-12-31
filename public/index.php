@@ -1,7 +1,7 @@
 <?php
 
-use App\Application;
 use Nip\Application\Kernel;
+use Nip\Framework\Application;
 
 require_once dirname(__DIR__) . '/vendor/autoload_runtime.php';
 

@@ -10,6 +10,7 @@ use App\Models\Posts\Post;
 use App\Models\Posts\Posts;
 use App\Models\Tags\Tags;
 use App\Modules\AbstractController;
+use ByTIC\Common\Forms\AbstractModelForm;
 use ByTIC\Controllers\Behaviors\HasRecordPaginator;
 use Nip\Records\Locator\ModelLocator;
 use Symfony\Component\HttpFoundation\Response;
@@ -83,7 +84,7 @@ class PostsController extends AbstractController
         return $post;
     }
 
-    private function commentForm(Post $post): \Nip_Form_Model
+    private function commentForm(Post $post): AbstractModelForm
     {
         $comment = ModelLocator::get(Comments::class)->getNew();
         $comment->id_post = $post->id;
@@ -94,7 +95,7 @@ class PostsController extends AbstractController
         return $form;
     }
 
-    private function renderPost(Post $post, \Nip_Form_Model $form, int $status = 200): Response
+    private function renderPost(Post $post, AbstractModelForm $form, int $status = 200): Response
     {
         return $this->render('view', ['title' => $post->title, 'post' => $post, 'form' => $form])->setStatusCode($status);
     }

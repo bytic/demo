@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Frontend\Controllers;
 
 use App\Modules\AbstractController;
-use App\Security\Security;
+use ByTIC\Common\Http\RedirectTarget;
+use ByTIC\Common\Security\LoginManager;
 use Symfony\Component\HttpFoundation\Response;
 
 class SecurityController extends AbstractController
@@ -13,9 +14,8 @@ class SecurityController extends AbstractController
     public function login(): Response
     {
         $request = $this->getRequest();
-        $target = $request->query->getString('target');
         // Only paths of this site, or the login could send people to another one
-        $target = preg_match('#^/(?![/\\\\])[^\\\\\s]*$#', $target) ? $target : '';
+        $target = RedirectTarget::from($request->query->getString('target'), '');
 
         if ($this->getUser()) {
             return $this->redirectResponse($target ?: '/');
@@ -23,8 +23,8 @@ class SecurityController extends AbstractController
 
         $error = null;
         if ($this->isPost()) {
-            $this->checkCsrf('login');
-            $user = app(Security::class)->login(
+            $this->denyInvalidCsrfToken('login');
+            $user = app(LoginManager::class)->login(
                 trim($request->request->getString('email')),
                 $request->request->getString('password')
             );
@@ -43,8 +43,8 @@ class SecurityController extends AbstractController
 
     public function logout(): Response
     {
-        $this->checkCsrf('logout');
-        app(Security::class)->logout();
+        $this->denyInvalidCsrfToken('logout');
+        app(LoginManager::class)->logout();
 
         return $this->redirectResponse('/', 303);
     }
