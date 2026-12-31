@@ -173,16 +173,16 @@
         },
         {
             "name": "bytic/application",
-            "version": "2.1.0",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/application.git",
-                "reference": "b228175e72abdad0f7f0c873f3f1539355ad8398"
+                "reference": "2721a65635fee23bd9a2552c7c974dbaf6250f63"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/application/zipball/b228175e72abdad0f7f0c873f3f1539355ad8398",
-                "reference": "b228175e72abdad0f7f0c873f3f1539355ad8398",
+                "url": "https://api.github.com/repos/bytic/application/zipball/2721a65635fee23bd9a2552c7c974dbaf6250f63",
+                "reference": "2721a65635fee23bd9a2552c7c974dbaf6250f63",
                 "shasum": ""
             },
             "require": {
@@ -211,6 +211,8 @@
                 "phpunit/phpunit": "^7.2|^8.0|^9.0",
                 "symfony/form": "^6.4|^7.0|^8.0",
                 "symfony/framework-bundle": "^6.4|^7.0|^8.0",
+                "symfony/messenger": "^6.4|^7.0|^8.0",
+                "symfony/notifier": "^6.4|^7.0|^8.0",
                 "symfony/twig-bundle": "^6.4|^7.0|^8.0",
                 "symfony/validator": "^6.4|^7.0|^8.0"
             },
@@ -245,9 +247,9 @@
             "description": "bytic Framework - application package",
             "support": {
                 "issues": "https://github.com/bytic/application/issues",
-                "source": "https://github.com/bytic/application/tree/2.1.0"
+                "source": "https://github.com/bytic/application/tree/2.2.0"
             },
-            "time": "2026-12-30T23:23:07+00:00"
+            "time": "2026-12-31T09:54:27+00:00"
         },
         {
             "name": "bytic/assets",
@@ -998,16 +1000,16 @@
         },
         {
             "name": "bytic/database",
-            "version": "2.1.0",
+            "version": "2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/database.git",
-                "reference": "3949689484a7665bc2d85e892c41c4db549919d3"
+                "reference": "bd6b961c37d42107871a256dd01fb2e2b86a2c8b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/database/zipball/3949689484a7665bc2d85e892c41c4db549919d3",
-                "reference": "3949689484a7665bc2d85e892c41c4db549919d3",
+                "url": "https://api.github.com/repos/bytic/database/zipball/bd6b961c37d42107871a256dd01fb2e2b86a2c8b",
+                "reference": "bd6b961c37d42107871a256dd01fb2e2b86a2c8b",
                 "shasum": ""
             },
             "require": {
@@ -1052,9 +1054,9 @@
             "homepage": "https://github.com/ByTIC/view",
             "support": {
                 "issues": "https://github.com/bytic/database/issues",
-                "source": "https://github.com/bytic/database/tree/2.1.0"
+                "source": "https://github.com/bytic/database/tree/2.1.1"
             },
-            "time": "2026-12-30T22:28:02+00:00"
+            "time": "2026-12-31T10:12:49+00:00"
         },
         {
             "name": "bytic/debug",
@@ -1452,16 +1454,16 @@
         },
         {
             "name": "bytic/form",
-            "version": "2.2.0",
+            "version": "2.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/form.git",
-                "reference": "b6c773f2c17cba0b26e23dc26800ba3cc849591a"
+                "reference": "ea7387dc9b130a622115881d86689681c6ff64c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/form/zipball/b6c773f2c17cba0b26e23dc26800ba3cc849591a",
-                "reference": "b6c773f2c17cba0b26e23dc26800ba3cc849591a",
+                "url": "https://api.github.com/repos/bytic/form/zipball/ea7387dc9b130a622115881d86689681c6ff64c2",
+                "reference": "ea7387dc9b130a622115881d86689681c6ff64c2",
                 "shasum": ""
             },
             "require": {
@@ -1513,9 +1515,9 @@
             "homepage": "https://github.com/ByTIC/form",
             "support": {
                 "issues": "https://github.com/bytic/form/issues",
-                "source": "https://github.com/bytic/form/tree/2.2.0"
+                "source": "https://github.com/bytic/form/tree/2.2.1"
             },
-            "time": "2026-12-30T23:23:00+00:00"
+            "time": "2026-12-31T09:53:06+00:00"
         },
         {
             "name": "bytic/framework",
