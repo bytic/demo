@@ -46,7 +46,7 @@ final class BlogFixtures
 
     private const COMMENTS = [
         'Thanks, this is exactly the example I was looking for.',
-        'Works for me on PHP 8.3. I will try 8.4 next.',
+        'Works for me on PHP 8.4. I will try 8.5 next.',
         'Could you also show how to do this in an existing application?',
     ];
 

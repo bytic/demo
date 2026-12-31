@@ -1,0 +1,8 @@
+{%- props names = [] -%}
+{% if names %}
+    <ul {{ attributes.defaults({class: 'tags', 'aria-label': 'Tags'}) }}>
+        {% for name in names %}
+            <li><a href="{{ path('frontend.posts.index', {tag: name}) }}">{{ name }}</a></li>
+        {% endfor %}
+    </ul>
+{% endif %}

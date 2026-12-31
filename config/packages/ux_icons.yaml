@@ -1,0 +1,8 @@
+# The icons are files in assets/icons/, so a page never waits for another server.
+# Add one from https://ux.symfony.com/icons with: php vendor/bin/bytic ux:icons:import bi:heart
+ux_icons:
+    default_icon_attributes:
+        fill: currentColor
+        class: icon
+    iconify:
+        on_demand: false

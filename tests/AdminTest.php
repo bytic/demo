@@ -53,7 +53,7 @@ final class AdminTest extends WebTestCase
         self::assertStringContainsString('Other text.', $post->filter('.post-content')->text());
 
         $this->browser->clickLink('Edit');
-        $crawler = $this->browser->submitForm('Delete');
+        $crawler = $this->browser->submitForm('Delete for good');
         self::assertStringContainsString('The post is deleted.', $crawler->filter('body')->text());
         $this->get('/blog/posts/' . $slug);
         $this->assertStatus(404);
@@ -90,6 +90,26 @@ final class AdminTest extends WebTestCase
         $this->assertStatus(403);
     }
 
+    public function testTagSuggestionsAreForAdministrators(): void
+    {
+        $url = $this->get('/admin/posts/add')->filter('input[name=tags]')->attr('data-symfony--ux-autocomplete--autocomplete-url-value');
+        $this->get($url . '?query=sym');
+        $data = json_decode($this->browser->getInternalResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
+        self::assertSame([['value' => 'symfony', 'text' => 'symfony']], $data['results']);
+
+        $this->browser->restart();
+        $this->signIn('john@example.com');
+        $this->get($url . '?query=sym');
+        $this->assertStatus(403);
+    }
+
+    public function testDashboardChart(): void
+    {
+        $chart = $this->get('/admin')->filter('canvas[data-controller="symfony--ux-chartjs--chart"]');
+        self::assertCount(1, $chart);
+        self::assertStringContainsString('Finding records with the ORM: ', (string) $chart->attr('aria-label'));
+    }
+
     public function testDeleteNeedsPostAndToken(): void
     {
         $url = $this->get('/admin/comments')->filter('tbody form')->form()->getUri();
@@ -101,7 +121,7 @@ final class AdminTest extends WebTestCase
         self::assertSame($count, $this->countComments());
 
         $this->get('/admin/comments');
-        $this->browser->submitForm('Delete');
+        $this->browser->submitForm('Delete for good');
         self::assertSame($count - 1, $this->countComments());
     }
 

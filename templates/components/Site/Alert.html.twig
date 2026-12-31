@@ -1,0 +1,2 @@
+{%- props theme = 'info' -%}
+<div {{ attributes.defaults({class: 'alert theme-' ~ theme, role: 'status'}) }}>{% block content %}{% endblock %}</div>

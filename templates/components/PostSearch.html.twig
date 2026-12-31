@@ -1,0 +1,43 @@
+{% set query = search|default('')|trim %}
+{% set current = this.currentPage %}
+<div {{ attributes }}>
+    <div class="page-title">
+        <h1 class="typography-headline-lg">
+            {%- if tag %}Posts about “{{ tag }}”{% elseif query %}Results for “{{ query }}”{% else %}Blog{% endif -%}
+        </h1>
+        <form class="search" role="search" action="{{ path('frontend.posts.index') }}" method="get">
+            {% if tag %}<input type="hidden" name="tag" value="{{ tag }}">{% endif %}
+            <label class="visually-hidden" for="q">Search the titles</label>
+            <input type="search" class="form-control" id="q" name="q" value="{{ search }}" placeholder="Search the titles" autocomplete="off" data-model="debounce(250)|search">
+            <button type="submit" class="btn-outline theme-primary"><twig:ux:icon name="bi:search" /> Search</button>
+        </form>
+    </div>
+    <div data-loading="addClass(is-loading)">
+        <p role="status">
+            {%- if tag or query -%}
+                {{ this.count }} {{ this.count == 1 ? 'post' : 'posts' }}. <a href="{{ path('frontend.posts.index') }}">Show all posts</a>
+            {%- endif -%}
+        </p>
+        {% for post in this.posts %}
+            <article class="post-item" id="post-{{ post.id }}">
+                <h2 class="typography-title-lg"><a href="{{ path('frontend.posts.view', {slug: post.slug}) }}">{{ post.title }}</a></h2>
+                <p class="meta">{{ post.published_at|date('j F Y') }}, {{ post.getUser().getName() }}</p>
+                <p>{{ post.summary }}</p>
+                <twig:Site:Tags :names="post.getTagNames()" />
+            </article>
+        {% else %}
+            <p>No posts here.</p>
+        {% endfor %}
+        {% if this.pages > 1 %}
+            <nav class="pages" aria-label="Pages">
+                {% if current > 1 %}
+                    <a class="btn-outline theme-primary" rel="prev" href="{{ path('frontend.posts.index', this.pageQuery(current - 1)) }}"><twig:ux:icon name="bi:arrow-left" /> Newer posts</a>
+                {% endif %}
+                <span>Page {{ current }} of {{ this.pages }}</span>
+                {% if current < this.pages %}
+                    <a class="btn-outline theme-primary" rel="next" href="{{ path('frontend.posts.index', this.pageQuery(current + 1)) }}">Older posts <twig:ux:icon name="bi:arrow-right" /></a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </div>
+</div>

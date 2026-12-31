@@ -1,2 +1,2 @@
-<link rel="stylesheet" href="/build/admin/app.css">
-<script src="/build/admin/app.js" defer></script>
+<link rel="stylesheet" href="/build/admin/app.css" data-turbo-track="reload">
+<script src="/build/admin/app.js" defer data-turbo-track="reload"></script>

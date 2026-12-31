@@ -1,0 +1,5 @@
+{%- props title, tag = 'section' -%}
+<{{ tag }} {{ attributes.defaults({class: 'card card-filled card-body'}) }}>
+    <h2 class="typography-title-lg">{{ title }}</h2>
+    {% block content %}{% endblock %}
+</{{ tag }}>
