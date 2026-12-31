@@ -40,8 +40,10 @@ Open <http://127.0.0.1:8000>. Every demo account has the password `kitten`:
 | Symfony controllers with route attributes (JSON API, RSS, health) | `src/Controller/`, `config/routes/` |
 | Routes of the modules | `routes/routes.php` |
 | Models, relations, filters | `src/Models/`, `database/migrations/` |
-| Forms | `src/Forms/` |
-| Sign in and permissions (bytic/auth with Symfony voters) | `src/Security/` |
+| Application class and service providers (bytic/framework) | `config/app.php` |
+| Base controllers (bytic/common) | `src/Modules/AbstractController.php`, `src/Modules/Admin/AbstractAdminController.php` |
+| Forms (bytic/common, with CSRF tokens) | `src/Forms/` |
+| Sign in and permissions (bytic/common and bytic/auth with Symfony voters) | `src/Modules/Frontend/Controllers/SecurityController.php`, `src/Security/` |
 | Events and mail | `src/Event/`, `src/EventSubscriber/` |
 | Commands | `src/Console/` |
 | Texts | `translations/en/` |

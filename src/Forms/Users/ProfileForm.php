@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Forms\Users;
 
-use App\Forms\AbstractModelForm;
+use ByTIC\Common\Forms\AbstractModelForm;
 
 class ProfileForm extends AbstractModelForm
 {
@@ -31,10 +31,5 @@ class ProfileForm extends AbstractModelForm
         if ($other && (int) $other->id !== (int) $this->getModel()->id) {
             $this->addInputModelError('email', 'email.used');
         }
-    }
-
-    protected function modelFields(): array
-    {
-        return ['first_name', 'last_name', 'email'];
     }
 }

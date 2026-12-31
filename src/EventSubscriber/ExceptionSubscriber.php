@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\EventSubscriber;
 
 use App\Http\ErrorPage;
-use App\Security\Security;
+use ByTIC\Common\Security\LoginManager;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -30,7 +30,7 @@ final class ExceptionSubscriber implements EventSubscriberInterface
     {
         $exception = $event->getThrowable();
 
-        if ($exception instanceof AccessDeniedException && app(Security::class)->user() === null) {
+        if ($exception instanceof AccessDeniedException && app(LoginManager::class)->user() === null) {
             $event->allowCustomResponseCode();
             $event->setResponse(new RedirectResponse(app('router')->generate('frontend.security.login', [
                 'target' => $event->getRequest()->isMethod('GET') ? $event->getRequest()->getRequestUri() : null,

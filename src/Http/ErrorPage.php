@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http;
 
-use App\Support\ViewFunctions;
+use ByTIC\Common\View\ViewFunctions;
 use Nip\View\View;
 use Symfony\Component\HttpFoundation\Response;
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Forms\Posts;
 
-use App\Forms\AbstractModelForm;
 use App\Models\Tags\Tags;
+use ByTIC\Common\Forms\AbstractModelForm;
 use Nip\Records\Locator\ModelLocator;
 
 class DetailsForm extends AbstractModelForm
@@ -19,9 +19,9 @@ class DetailsForm extends AbstractModelForm
         $this->addTextarea('content', $this->getModelLabel('content'), true);
         $this->getElement('content')->setAttrib('rows', 14)->setOption('form-help', $this->getModelLabel('content.help'));
         $this->addInput('published_at', $this->getModelLabel('published_at'), true);
-        $this->getElement('published_at')->setAttrib('type', 'datetime-local');
+        $this->getElement('published_at')->setAttrib('type', 'datetime-local')->setOption('mapped', false);
         $this->addInput('tags', $this->getModelLabel('tags'));
-        $this->getElement('tags')->setOption('form-help', $this->getModelLabel('tags.help'));
+        $this->getElement('tags')->setOption('form-help', $this->getModelLabel('tags.help'))->setOption('mapped', false);
         $this->addButton('save', translator()->trans('general.save'));
         $this->getButton('save')->addClass('btn', 'btn-primary');
     }
@@ -33,7 +33,7 @@ class DetailsForm extends AbstractModelForm
         $date = strtotime((string) $post->published_at) ?: time();
         $this->getElement('published_at')->setValue(date('Y-m-d\TH:i', $date));
         if ($post->id) {
-            $this->getElement('tags')->setValue(self::encode(implode(', ', $post->getTagNames())));
+            $this->getElement('tags')->setValue(implode(', ', $post->getTagNames()));
         }
     }
 
@@ -69,11 +69,6 @@ class DetailsForm extends AbstractModelForm
     {
         parent::saveModel();
         ModelLocator::get(Tags::class)->syncPost($this->getModel(), $this->tagNames());
-    }
-
-    protected function modelFields(): array
-    {
-        return ['title', 'summary', 'content'];
     }
 
     /**

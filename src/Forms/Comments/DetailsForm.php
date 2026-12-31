@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Forms\Comments;
 
-use App\Forms\AbstractModelForm;
+use ByTIC\Common\Forms\AbstractModelForm;
 
 class DetailsForm extends AbstractModelForm
 {
@@ -26,10 +26,5 @@ class DetailsForm extends AbstractModelForm
         } elseif ($length > self::MAX_LENGTH) {
             $this->addInputModelError('content', 'content.long');
         }
-    }
-
-    protected function modelFields(): array
-    {
-        return ['content'];
     }
 }
