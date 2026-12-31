@@ -77,7 +77,7 @@ php vendor/bin/bytic messenger:consume scheduler_bytic
 php vendor/bin/bytic debug:scheduler      # what runs when
 ```
 
-The tasks are cached. After changing `scheduler.php`, delete the folder `storage/cache/@` and restart the worker.
+Restart the worker after changing `scheduler.php`.
 
 E-mails are only sent with `MAIL_MAILER=smtp`, see `.env`.
 
