@@ -324,16 +324,16 @@
         },
         {
             "name": "bytic/application",
-            "version": "2.4.0",
+            "version": "2.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/application.git",
-                "reference": "a08e93f299ed58a1c7133751edeb2704ec218cf7"
+                "reference": "59599456e5a735f08b371d6f58d86289d6f2a79b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/application/zipball/a08e93f299ed58a1c7133751edeb2704ec218cf7",
-                "reference": "a08e93f299ed58a1c7133751edeb2704ec218cf7",
+                "url": "https://api.github.com/repos/bytic/application/zipball/59599456e5a735f08b371d6f58d86289d6f2a79b",
+                "reference": "59599456e5a735f08b371d6f58d86289d6f2a79b",
                 "shasum": ""
             },
             "require": {
@@ -399,22 +399,22 @@
             "description": "bytic Framework - application package",
             "support": {
                 "issues": "https://github.com/bytic/application/issues",
-                "source": "https://github.com/bytic/application/tree/2.4.0"
+                "source": "https://github.com/bytic/application/tree/2.4.1"
             },
-            "time": "2026-12-31T10:40:41+00:00"
+            "time": "2026-12-31T19:26:32+00:00"
         },
         {
             "name": "bytic/assets",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bytic/assets.git",
-                "reference": "2a370ef42fe20c507740e40bfe7dff220c725ae0"
+                "reference": "17f5443d322b5a97472d5f6c795faff9e39ce565"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bytic/assets/zipball/2a370ef42fe20c507740e40bfe7dff220c725ae0",
-                "reference": "2a370ef42fe20c507740e40bfe7dff220c725ae0",
+                "url": "https://api.github.com/repos/bytic/assets/zipball/17f5443d322b5a97472d5f6c795faff9e39ce565",
+                "reference": "17f5443d322b5a97472d5f6c795faff9e39ce565",
                 "shasum": ""
             },
             "require": {
@@ -451,9 +451,9 @@
             "description": "Assets builder for bytic. Build on symfony encore",
             "support": {
                 "issues": "https://github.com/bytic/assets/issues",
-                "source": "https://github.com/bytic/assets/tree/2.0.0"
+                "source": "https://github.com/bytic/assets/tree/2.0.1"
             },
-            "time": "2025-04-13T15:24:52+00:00"
+            "time": "2026-12-31T19:17:33+00:00"
         },
         {
             "name": "bytic/auth",

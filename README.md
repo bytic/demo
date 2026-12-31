@@ -127,7 +127,6 @@ Good to know in a bytic application:
 
 - Twig calls the methods of a record only when you write them as methods: `post.getUser().getName()`, not `post.user.name`.
 - In a layout, write `view.render('content')`, because `render()` alone is a function of Symfony.
-- Live components answer without the bytic middleware, so without a session. See `src/EventSubscriber/LiveComponentRouteSubscriber.php`.
 
 ## Assets
 
