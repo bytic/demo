@@ -6,7 +6,7 @@ the bytic modules, ORM, forms and admin on the other, in one application.
 
 ## Requirements
 
-- PHP 8.2 or newer with `pdo_mysql` (tested on 8.3)
+- PHP 8.3 or newer with `pdo_mysql` (tested on 8.3 and 8.4)
 - MySQL or MariaDB. `docker compose up -d` starts one with the right databases and user.
 - Composer. Node is only needed to change the look of the admin.
 
@@ -91,8 +91,7 @@ They fill the database `bytic_demo_test` and start their own web server.
 
 ## Code quality
 
-[bytic/phpqatools](https://github.com/bytic/phpqatools) brings the tools, and bytic/phpqaconfig their shared rules. They
-need PHP 8.3 or newer; `composer install --no-dev` leaves them out.
+[bytic/phpqatools](https://github.com/bytic/phpqatools) brings the tools, and bytic/phpqaconfig their shared rules.
 
 ```bash
 composer bytic:ci        # everything that GitHub checks: composer.json, code style, PHPStan

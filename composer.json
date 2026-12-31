@@ -4,7 +4,7 @@
   "license": "MIT",
   "type": "project",
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "ext-pdo": "*",
     "bytic/admin-base": "^2.0",
     "bytic/common": "^2.1",
