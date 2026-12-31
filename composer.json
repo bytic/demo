@@ -26,7 +26,7 @@
     "bytic/inflector": "^1.0",
     "bytic/mail": "^2.1",
     "bytic/migrations": "^0.13.6",
-    "bytic/mvc": "^1.0",
+    "bytic/mvc": "^2.0",
     "bytic/notifier": "^2.1.1",
     "bytic/orm": "^2.2",
     "bytic/queue": "^1.1",
