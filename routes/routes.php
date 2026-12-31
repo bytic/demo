@@ -20,7 +20,7 @@ $frontend = static fn (string $class, string $path, string $controller, string $
 );
 
 $routes->add('frontend', $frontend(LiteralRoute::class, '/', 'index', 'index'));
-$routes->add('frontend.posts.', $frontend(LiteralRoute::class, '/blog', 'posts', 'index'));
+$routes->add('frontend.posts.index', $frontend(LiteralRoute::class, '/blog', 'posts', 'index'));
 $routes->add('frontend.posts.comment', $frontend(Route::class, '/blog/posts/{slug}/comment', 'posts', 'comment'));
 $routes->add('frontend.posts.view', $frontend(Route::class, '/blog/posts/{slug}', 'posts', 'view'));
 $routes->add('frontend.security.login', $frontend(LiteralRoute::class, '/login', 'security', 'login'));
