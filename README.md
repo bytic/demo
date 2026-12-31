@@ -100,8 +100,7 @@ composer bytic:phpstan   # only PHPStan
 ```
 
 The settings are in `.php-cs-fixer.dist.php` and `phpstan.neon.dist`. `tools/phpstan/bytic.stub` describes types that the
-bytic packages do not declare yet. `replace` in `composer.json` leaves out roave/security-advisories, which refuses to
-install on any PHP that is not the newest patch version; Composer reports insecure packages itself.
+bytic packages do not declare yet.
 
 ## Admin assets
 
