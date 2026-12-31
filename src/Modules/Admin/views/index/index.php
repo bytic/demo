@@ -3,6 +3,7 @@
         <div class="col-md-4"><?= $card->render() ?></div>
     <?php endforeach ?>
 </div>
+<?= $this->load('/index/activity.html.twig', ['chart' => $this->chart, 'summary' => $this->summary]) ?>
 <div class="card">
     <div class="card-header"><h2 class="card-title h5 mb-0">Latest comments</h2></div>
     <ul class="list-group list-group-flush">

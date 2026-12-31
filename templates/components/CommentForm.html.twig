@@ -1,0 +1,15 @@
+<form {{ attributes.defaults({class: 'comment-form'}) }} method="post" action="{{ action }}" novalidate>
+    {% for error in errors %}
+        <twig:Site:Alert theme="danger" role="alert">{{ error }}</twig:Site:Alert>
+    {% endfor %}
+    <input type="hidden" name="_token" value="{{ token }}">
+    <label for="comment">Your comment, in Markdown</label>
+    <textarea class="form-control" id="comment" name="content" rows="4" required data-model="debounce(300)|content">{{ content }}</textarea>
+    {% if this.preview %}
+        <section class="comment-preview" aria-label="Preview">
+            <p class="meta">Preview</p>
+            {{ this.preview|markdown }}
+        </section>
+    {% endif %}
+    <button type="submit" class="btn-solid theme-primary">Publish comment</button>
+</form>

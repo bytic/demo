@@ -1,0 +1,53 @@
+{% set user = currentUser() %}
+{% set section = controller|default('') %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | {{ site_name }}</title>
+    <link rel="icon" href="data:,">
+    <link rel="alternate" type="application/rss+xml" title="Latest posts" href="{{ path('blog_rss') }}">
+    <link rel="stylesheet" href="/build/frontend/materialize.min.css" data-turbo-track="reload">
+    <link rel="stylesheet" href="/build/site/app.css" data-turbo-track="reload">
+    <script type="module" src="/build/frontend/materialize.min.js" data-turbo-track="reload"></script>
+    <script src="/build/site/app.js" defer data-turbo-track="reload"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-width site-bar">
+        <a class="site-brand" href="/">{{ site_name }}</a>
+        <nav class="site-nav" aria-label="Main">
+            <a class="btn-text theme-secondary" href="{{ path('frontend.posts.index') }}"{% if section == 'posts' %} aria-current="page"{% endif %}>Blog</a>
+            {% if user and user.isAdmin() %}
+                <a class="btn-text theme-secondary" href="/admin" data-turbo="false">Admin</a>
+            {% endif %}
+            {% if user %}
+                <a class="btn-text theme-secondary" href="{{ path('frontend.users.profile') }}"{% if section == 'users' %} aria-current="page"{% endif %}>{{ user.getName() }}</a>
+                <form method="post" action="{{ path('frontend.security.logout') }}">
+                    {{ csrf_field('logout') }}
+                    <button type="submit" class="btn-outline theme-primary">Sign out</button>
+                </form>
+            {% else %}
+                <a class="btn-solid theme-primary" href="{{ path('frontend.security.login') }}">Sign in</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+<main class="site-width site-main">
+    {% for type, messages in flash_messages(section) %}
+        {% for message in messages %}
+            <twig:Site:Alert theme="{{ type == 'error' ? 'danger' : type }}">{{ message }}</twig:Site:Alert>
+        {% endfor %}
+    {% endfor %}
+    {# render() alone is Symfony's function for sub-requests #}
+    {{ view.render('content')|raw }}
+</main>
+<footer class="site-footer">
+    <div class="site-width site-bar">
+        <span>Built with the bytic packages on Symfony components.</span>
+        <nav aria-label="Footer" data-turbo="false"><a href="{{ path('blog_rss') }}">RSS</a> <a href="{{ path('api_posts') }}">JSON API</a></nav>
+    </div>
+</footer>
+</body>
+</html>

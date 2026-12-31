@@ -28,6 +28,13 @@ class DetailsForm extends AbstractModelForm
         $this->getElement('published_at')->setAttrib('type', 'datetime-local')->setOption('mapped', false);
         $this->addInput('tags', $this->getModelLabel('tags'));
         $this->getElement('tags')->setOption('form-help', $this->getModelLabel('tags.help'))->setOption('mapped', false);
+        // Symfony UX Autocomplete: suggests the tags of App\Autocomplete\TagAutocompleter and accepts new ones
+        $autocomplete = 'symfony--ux-autocomplete--autocomplete';
+        $this->getElement('tags')
+            ->setAttrib('data-controller', $autocomplete)
+            ->setAttrib("data-{$autocomplete}-url-value", app('router')->generate('ux_autocomplete', ['alias' => 'tag']))
+            ->setAttrib("data-{$autocomplete}-min-characters-value", '1')
+            ->setAttrib("data-{$autocomplete}-tom-select-options-value", htmlspecialchars('{"create":true,"createOnBlur":true}'));
         $this->addButton('save', translator()->trans('general.save'));
         $this->getButton('save')->addClass('btn', 'btn-primary');
     }
@@ -39,7 +46,7 @@ class DetailsForm extends AbstractModelForm
         $date = strtotime((string) $post->published_at) ?: time();
         $this->getElement('published_at')->setValue(date('Y-m-d\TH:i', $date));
         if ($post->id) {
-            $this->getElement('tags')->setValue(implode(', ', $post->getTagNames()));
+            $this->getElement('tags')->setValue(implode(',', $post->getTagNames()));
         }
     }
 

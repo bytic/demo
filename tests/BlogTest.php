@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Process\Process;
 
 final class BlogTest extends WebTestCase
@@ -61,6 +62,28 @@ final class BlogTest extends WebTestCase
     {
         $this->get('/blog?q=' . urlencode('"><script>alert(1)</script>'));
         self::assertStringNotContainsString('<script>alert(1)', $this->browser->getInternalResponse()->getContent());
+    }
+
+    public function testLiveSearch(): void
+    {
+        $component = $this->get('/blog?tag=orm&page=1')->filter('[data-live-name-value=PostSearch]');
+        $crawler = $this->updateComponent($component, ['search' => 'forms']);
+        $this->assertStatus(200);
+        self::assertSame(['Forms that fill in your models'], $crawler->filter('.post-item h2')->each(static fn ($title) => $title->text()));
+
+        // The filters that the browser may not change are signed
+        $props = json_decode((string) $component->attr('data-live-props-value'), true, flags: \JSON_THROW_ON_ERROR);
+        $this->requestComponent((string) $component->attr('data-live-url-value'), ['props' => ['tag' => 'http'] + $props]);
+        $this->assertStatus(400);
+    }
+
+    public function testCommentPreviewIsSafe(): void
+    {
+        $this->signIn('john@example.com');
+        $component = $this->get(self::POST)->filter('[data-live-name-value=CommentForm]');
+        $crawler = $this->updateComponent($component, ['content' => 'Some **bold** <script>alert(1)</script>']);
+        self::assertSame('bold', $crawler->filter('.comment-preview strong')->text());
+        self::assertCount(0, $crawler->filter('.comment-preview script'));
     }
 
     public function testVisitorCannotComment(): void
@@ -123,5 +146,29 @@ final class BlogTest extends WebTestCase
     {
         $process = new Process([\PHP_BINARY, '-d', 'variables_order=EGPCS', 'vendor/bin/bytic', 'debug:scheduler'], \dirname(__DIR__), TEST_ENV);
         self::assertStringContainsString('0 7 * * *', $process->mustRun()->getOutput());
+    }
+
+    /**
+     * What the browser does when the visitor types in a live component.
+     *
+     * @param array<string, string> $updated
+     */
+    private function updateComponent(Crawler $component, array $updated): Crawler
+    {
+        return $this->requestComponent((string) $component->attr('data-live-url-value'), [
+            'props' => json_decode((string) $component->attr('data-live-props-value'), true, flags: \JSON_THROW_ON_ERROR),
+            'updated' => $updated,
+        ]);
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function requestComponent(string $url, array $data): Crawler
+    {
+        return $this->browser->request('POST', TEST_URL . $url, ['data' => json_encode($data, \JSON_THROW_ON_ERROR)], [], [
+            'HTTP_ACCEPT' => 'application/vnd.live-component+html',
+            'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest',
+        ]);
     }
 }

@@ -1,6 +1,10 @@
 {
   "build/admin/app.css": "/build/admin/app.css",
   "build/admin/app.js": "/build/admin/app.js",
+  "build/admin/725.js": "/build/admin/725.js",
+  "build/admin/240.js": "/build/admin/240.js",
+  "build/admin/64.js": "/build/admin/64.js",
+  "build/admin/788.js": "/build/admin/788.js",
   "build/admin/fonts/fa-solid-900.ttf": "/build/admin/fonts/fa-solid-900.2582b0e4.ttf",
   "build/admin/fonts/fa-brands-400.ttf": "/build/admin/fonts/fa-brands-400.1815e004.ttf",
   "build/admin/fonts/fa-solid-900.woff2": "/build/admin/fonts/fa-solid-900.2463b90d.woff2",

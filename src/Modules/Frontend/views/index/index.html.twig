@@ -1,0 +1,14 @@
+<section class="intro">
+    <h1 class="typography-display-md">A blog and its admin, built with bytic</h1>
+    <p class="typography-body-lg">This is the bytic version of the Symfony demo. Read the blog as a visitor, comment as a user, or sign in as an administrator to write posts.</p>
+</section>
+<div class="choices">
+    <twig:Site:Card title="The public site">
+        <p>Posts with tags, search, comments, an RSS feed and a JSON API.</p>
+        <a class="btn-solid theme-primary" href="{{ path('frontend.posts.index') }}">Open the blog</a>
+    </twig:Site:Card>
+    <twig:Site:Card title="The admin">
+        <p>Posts, comments and users, in the admin-base theme. It asks you to sign in.</p>
+        <a class="btn-outline theme-primary" href="/admin" data-turbo="false">Open the admin</a>
+    </twig:Site:Card>
+</div>

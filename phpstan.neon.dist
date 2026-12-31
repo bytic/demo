@@ -22,4 +22,3 @@ parameters:
         - '#^Parameter \#1 \$notification of method App\\Models\\Users\\User::notify\(\) expects ByTIC\\Notifications\\Notification#'
         - '#^Call to an undefined method ByTIC\\AdminBase\\Widgets\\Cards\\Card::setValue\(\)#'
         - '#^Cannot call method with\(\) on null#'
-        - '#on an unknown class Nip\\View\\Extensions\\Helpers\\Helpers\\View\\Paginator#'

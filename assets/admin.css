@@ -1,5 +1,0 @@
-/* Small additions to the admin-base theme. */
-.admin-user { display: flex; align-items: center; gap: .75rem; }
-.row-actions { display: flex; justify-content: flex-end; gap: .5rem; }
-#header { padding-inline-end: 1rem; }
-#page-container { min-height: 100vh; background: var(--bs-tertiary-bg); }

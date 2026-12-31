@@ -1,0 +1,21 @@
+{# A button that asks in a dialog first. Button and Modal come from the Bootstrap kit of the UX Toolkit. #}
+{%- props
+    ## string A name for the dialog that no other button of the page uses.
+    id,
+    ## string What is deleted, shown in the dialog.
+    name,
+    ## string The URL that deletes it.
+    action
+-%}
+<twig:Button color="danger" outline size="sm" data-bs-toggle="modal" data-bs-target="#{{ id }}"><twig:ux:icon name="bi:trash" /> Delete</twig:Button>
+<twig:Modal :id="id" centered>
+    <twig:Modal:Header closeLabel="Close"><twig:Modal:Title tag="h2">Delete this for good?</twig:Modal:Title></twig:Modal:Header>
+    <twig:Modal:Body class="text-break">{{ name }}</twig:Modal:Body>
+    <twig:Modal:Footer>
+        <twig:Button color="secondary" outline data-bs-dismiss="modal">Cancel</twig:Button>
+        <form method="post" action="{{ action }}">
+            {{ csrf_field('delete') }}
+            <twig:Button type="submit" color="danger">Delete for good</twig:Button>
+        </form>
+    </twig:Modal:Footer>
+</twig:Modal>

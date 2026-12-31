@@ -15,3 +15,9 @@ services:
     log:
         alias: logger
         public: true
+
+    App\Twig\:
+        resource: '../../src/Twig/'
+
+    App\Autocomplete\:
+        resource: '../../src/Autocomplete/'

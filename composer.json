@@ -4,7 +4,7 @@
   "license": "MIT",
   "type": "project",
   "require": {
-    "php": "^8.3",
+    "php": "^8.4",
     "ext-pdo": "*",
     "bytic/admin-base": "^2.0",
     "bytic/common": "^2.1",
@@ -19,8 +19,18 @@
     "symfony/notifier": "^7.4",
     "symfony/runtime": "^7.4",
     "symfony/scheduler": "^7.4",
+    "symfony/stimulus-bundle": "^3.9",
+    "symfony/twig-bundle": "^7.4",
+    "symfony/ux-autocomplete": "^3.9",
+    "symfony/ux-chartjs": "^3.9",
+    "symfony/ux-icons": "^3.9",
+    "symfony/ux-live-component": "^3.9",
+    "symfony/ux-turbo": "^3.9",
+    "symfony/ux-twig-component": "^3.9",
     "symfony/validator": "^7.4",
-    "symfony/yaml": "^7.4"
+    "symfony/yaml": "^7.4",
+    "twig/extra-bundle": "^3.12",
+    "twig/html-extra": "^3.12"
   },
   "require-dev": {
     "bytic/phpqatools": "^1.0.22",
@@ -28,7 +38,8 @@
     "symfony/browser-kit": "^7.4",
     "symfony/css-selector": "^7.4",
     "symfony/dom-crawler": "^7.4",
-    "symfony/http-client": "^7.4"
+    "symfony/http-client": "^7.4",
+    "symfony/ux-toolkit": "^3.9.1"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,

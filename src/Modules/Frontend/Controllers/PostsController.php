@@ -12,7 +12,6 @@ use App\Models\Posts\Posts;
 use App\Models\Tags\Tags;
 use App\Modules\AbstractController;
 use ByTIC\Common\Forms\AbstractModelForm;
-use ByTIC\Controllers\Behaviors\HasRecordPaginator;
 use Nip\Records\Locator\ModelLocator;
 use Nip\Records\Symfony\HttpKernel\MapRecord;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,36 +21,15 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class PostsController extends AbstractController
 {
-    use HasRecordPaginator;
-
     public function index(): Response
     {
-        $query = $this->getRequest()->query;
-        $tagName = $query->getString('tag');
-        $search = trim($query->getString('q'));
-        $tag = '' === $tagName ? null : ModelLocator::get(Tags::class)->findOneByName($tagName);
-        if ('' !== $tagName && !$tag) {
+        $tag = $this->getRequest()->query->getString('tag');
+        if ('' !== $tag && !ModelLocator::get(Tags::class)->findOneByName($tag)) {
             throw $this->createNotFoundException('Unknown tag.');
         }
 
-        $paginator = $this->newRecordPaginator()
-            ->setItemsPerPage(Posts::PAGE_SIZE)
-            ->setPage(max(1, $query->getInt('page', 1)));
-        $posts = $this->getModelManager()->findByQuery(
-            $paginator->paginate($this->getModelManager()->newPublishedQuery($tag, $search))
-        );
-        $paginator->count();
-        $this->getView()->Paginator()->setPaginator($paginator)->setURL(
-            $this->generateUrl('frontend.posts.index', array_filter(['tag' => $tagName, 'q' => $search], static fn (string $value) => '' !== $value))
-        );
-
-        return $this->render('index', [
-            'title' => 'Blog',
-            'posts' => $posts,
-            'count' => $paginator->getCount(),
-            'tag' => $tag,
-            'search' => $search,
-        ]);
+        // The component PostSearch reads the filters from the address and finds the posts
+        return $this->render('index', ['title' => 'Blog']);
     }
 
     public function view(#[MapRecord(mapping: ['slug' => 'slug'])] Post $post): Response
@@ -98,6 +76,12 @@ class PostsController extends AbstractController
 
     private function renderPost(Post $post, AbstractModelForm $form, int $status = 200): Response
     {
-        return $this->render('view', ['title' => $post->title, 'post' => $post, 'form' => $form])->setStatusCode($status);
+        return $this->render('view', [
+            'title' => $post->title,
+            'post' => $post,
+            'token' => $form->getElement('_token')->getValue(),
+            'draft' => (string) $form->getElement('content')->getValue(),
+            'errors' => array_values($form->getErrors()),
+        ])->setStatusCode($status);
     }
 }

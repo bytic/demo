@@ -1,0 +1,11 @@
+twig:
+    globals:
+        site_name: 'ByTIC Demo'
+    default_path: '%kernel.project_dir%/templates'
+    strict_variables: '%kernel.debug%'
+
+# Components with a class are in src/Twig/Components/, their templates and all others in templates/components/
+twig_component:
+    anonymous_template_directory: 'components/'
+    defaults:
+        App\Twig\Components\: 'components/'

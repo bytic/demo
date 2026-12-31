@@ -1,0 +1,33 @@
+{% set comments = post.getComments() ?? [] %}
+{% set count = comments|length %}
+<article class="post">
+    <h1 class="typography-display-sm">{{ post.title }}</h1>
+    <p class="meta">
+        {{ post.published_at|date('j F Y') }}, {{ post.getUser().getName() }}
+        {% if is_granted('edit', post) %}
+            · <a href="{{ post.compileURL('edit', [], 'admin') }}" data-turbo="false">Edit</a>
+        {% endif %}
+    </p>
+    <div class="post-content">{{ post.content|markdown }}</div>
+    <twig:Site:Tags :names="post.getTagNames()" />
+</article>
+
+<section class="post" id="comments">
+    <h2 class="typography-headline-sm">{{ count == 0 ? 'No comments yet' : count ~ (count == 1 ? ' comment' : ' comments') }}</h2>
+    {% if currentUser() %}
+        <twig:CommentForm
+            action="{{ path('frontend.posts.comment', {slug: post.slug}) }}"
+            :token="token"
+            :content="draft"
+            :errors="errors"
+        />
+    {% else %}
+        <p><a href="{{ path('frontend.security.login', {target: post.getURL()}) }}">Sign in</a> to comment.</p>
+    {% endif %}
+    {% for comment in comments %}
+        <article class="comment">
+            <p class="meta"><strong>{{ comment.getUser().getName() }}</strong>, {{ comment.created|date('j F Y, H:i') }}</p>
+            {{ comment.content|markdown }}
+        </article>
+    {% endfor %}
+</section>

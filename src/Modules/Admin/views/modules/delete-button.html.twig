@@ -1,0 +1,5 @@
+<twig:Admin:DeleteButton
+    id="delete-{{ item.getManager().getController() }}-{{ item.id }}"
+    :name="item.getName()"
+    :action="item.getDeleteURL()"
+/>

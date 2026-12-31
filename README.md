@@ -6,9 +6,9 @@ the bytic modules, ORM, forms and admin on the other, in one application.
 
 ## Requirements
 
-- PHP 8.3 or newer with `pdo_mysql` (tested on 8.3 and 8.4)
+- PHP 8.4 or newer with `pdo_mysql` (tested on 8.4 and 8.5). Symfony UX 3 needs 8.4.
 - MySQL or MariaDB. `docker compose up -d` starts one with the right databases and user.
-- Composer. Node is only needed to change the look of the admin.
+- Composer. Node is only needed to change the scripts and styles.
 
 ## Install
 
@@ -35,8 +35,9 @@ Open <http://127.0.0.1:8000>. Every demo account has the password `kitten`:
 | Topic | Files |
 |---|---|
 | Front controller, kernel, bundles | `public/index.php`, `bootstrap/app.php`, `config/bundles.php`, `config/packages/` |
-| Frontend module, in Symfony style (`return $this->render(...)`) | `src/Modules/Frontend/` |
-| Admin module on bytic/admin-base, in bytic style (`$this->payload()`) | `src/Modules/Admin/` |
+| Frontend module, in Symfony style (`return $this->render(...)`), with Twig pages | `src/Modules/Frontend/` |
+| Admin module on bytic/admin-base, in bytic style (`$this->payload()`), with PHP pages that load Twig parts | `src/Modules/Admin/` |
+| Symfony UX components, see below | `templates/components/`, `src/Twig/`, `src/Autocomplete/` |
 | Symfony controllers with route attributes (JSON API, RSS, health) | `src/Controller/`, `config/routes/` |
 | Routes of the modules | `routes/routes.php` |
 | Models, relations, filters | `src/Models/`, `database/migrations/` |
@@ -102,9 +103,36 @@ composer bytic:phpstan   # only PHPStan
 The settings are in `.php-cs-fixer.dist.php` and `phpstan.neon.dist`. `tools/phpstan/bytic.stub` describes types that the
 bytic packages do not declare yet.
 
-## Admin assets
+## Symfony UX
 
-The built files are committed. To change them: `npm install && npm run build` (sources: `assets/`).
+The pages use the components of [Symfony UX](https://ux.symfony.com/) 3, next to the bytic views, models and forms.
+
+| Component | Where |
+|---|---|
+| Live Component | Blog search while typing (`PostSearch`), Markdown preview of a comment (`CommentForm`) |
+| Twig Component | `<twig:Site:...>` for the blog, `<twig:Admin:...>` for the admin |
+| Turbo | Changes the pages of the blog without a full reload. The theme of bytic/admin-base brings its own. |
+| Chart.js | Comments on the latest posts, on the dashboard: `src/Modules/Admin/Controllers/IndexController.php` |
+| Autocomplete | Tags of a post: `src/Autocomplete/TagAutocompleter.php`, used by the bytic form `src/Forms/Posts/DetailsForm.php` |
+| Icons | `assets/icons/`, as `<twig:ux:icon name="bi:search" />` |
+| Toolkit | `Button`, `Badge`, `Modal` (Bootstrap kit) and the controller that shows a password (common kit) |
+
+The Toolkit copies its components into the project, where you can change them. To add another one:
+
+```bash
+php vendor/bin/bytic ux:install tooltip --kit bootstrap
+```
+
+Good to know in a bytic application:
+
+- Twig calls the methods of a record only when you write them as methods: `post.getUser().getName()`, not `post.user.name`.
+- In a layout, write `view.render('content')`, because `render()` alone is a function of Symfony.
+- Live components answer without the bytic middleware, so without a session. See `src/EventSubscriber/LiveComponentRouteSubscriber.php`.
+
+## Assets
+
+The built files are committed. To change them, run `composer install` first, because the Symfony UX packages and the admin
+theme come from `vendor/`. Then `npm install && npm run build`. The sources are `assets/site/` and `assets/admin/`.
 
 ## Package versions
 

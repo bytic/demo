@@ -1,0 +1,12 @@
+{
+  "entrypoints": {
+    "app": {
+      "css": [
+        "/build/site/app.css"
+      ],
+      "js": [
+        "/build/site/app.js"
+      ]
+    }
+  }
+}

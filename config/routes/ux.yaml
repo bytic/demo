@@ -1,0 +1,7 @@
+ux_live_component:
+    resource: '@LiveComponentBundle/config/routes.php'
+    prefix: '/_components'
+
+ux_autocomplete:
+    resource: '@AutocompleteBundle/config/routes.php'
+    prefix: '/autocomplete'
