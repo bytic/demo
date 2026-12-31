@@ -95,6 +95,9 @@ The built files are committed. To change them: `npm install && npm run build` (s
 
 ## Package versions
 
+`composer.json` only lists the packages that bytic/framework and bytic/common do not bring, and the Symfony packages that the
+code uses directly. `composer show 'bytic/*'` lists all of them.
+
 All bytic packages are on released versions, except bytic/actions, which has none yet. To move to newer ones:
 `composer update 'bytic/*'`, then run the tests.
 
