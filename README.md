@@ -44,7 +44,10 @@ Open <http://127.0.0.1:8000>. Every demo account has the password `kitten`:
 | Base controllers (bytic/common) | `src/Modules/AbstractController.php`, `src/Modules/Admin/AbstractAdminController.php` |
 | Forms (bytic/common, with CSRF tokens) | `src/Forms/` |
 | Sign in and permissions (bytic/common and bytic/auth with Symfony voters) | `src/Modules/Frontend/Controllers/SecurityController.php`, `src/Security/` |
-| Events and mail | `src/Event/`, `src/EventSubscriber/` |
+| Loading records from the route (`#[MapRecord]`, `{slug:post}`) | `src/Modules/Frontend/Controllers/PostsController.php`, `src/Controller/PostApiController.php` |
+| Symfony constraints and `UniqueRecord` in a bytic form | `src/Forms/Users/ProfileForm.php` |
+| Events, queue jobs and notifications | `src/Event/`, `src/EventSubscriber/`, `src/Jobs/`, `src/Notifications/`, `config/packages/messenger.yaml` |
+| Scheduled tasks | `scheduler.php`, `src/Console/DailyDigestCommand.php` |
 | Commands | `src/Console/` |
 | Texts | `translations/en/` |
 
@@ -55,6 +58,28 @@ php vendor/bin/bytic debug:router         # all routes, of the modules and of th
 php vendor/bin/bytic cache:clear          # after changing config/packages/
 php vendor/bin/bytic debug:container
 ```
+
+## Queue and scheduled tasks
+
+A new comment puts a job in the queue, which sends an e-mail to the author of the post. By default the job runs at once
+(`sync://`), so nothing else has to run. For a real queue, for example with Redis and its PHP extension:
+
+```bash
+composer require symfony/redis-messenger
+# in .env.local: MESSENGER_TRANSPORT_DSN=redis://127.0.0.1:6379/jobs and MESSENGER_FAILED_DSN=redis://127.0.0.1:6379/failed
+php vendor/bin/bytic messenger:consume async
+```
+
+`demo:digest` tells the administrators the number of new comments, every day at 07:00 UTC. Keep one worker running for it:
+
+```bash
+php vendor/bin/bytic messenger:consume scheduler_bytic
+php vendor/bin/bytic debug:scheduler      # what runs when
+```
+
+The tasks are cached. After changing `scheduler.php`, delete the folder `storage/cache/@` and restart the worker.
+
+E-mails are only sent with `MAIL_MAILER=smtp`, see `.env`.
 
 ## Tests
 

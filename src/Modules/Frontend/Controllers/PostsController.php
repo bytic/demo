@@ -13,6 +13,7 @@ use App\Modules\AbstractController;
 use ByTIC\Common\Forms\AbstractModelForm;
 use ByTIC\Controllers\Behaviors\HasRecordPaginator;
 use Nip\Records\Locator\ModelLocator;
+use Nip\Records\Symfony\HttpKernel\MapRecord;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -52,16 +53,16 @@ class PostsController extends AbstractController
         ]);
     }
 
-    public function view(string $slug): Response
+    public function view(#[MapRecord(mapping: ['slug' => 'slug'])] Post $post): Response
     {
-        $post = $this->findPost($slug);
+        $this->denyHiddenPost($post);
 
         return $this->renderPost($post, $this->commentForm($post));
     }
 
-    public function comment(string $slug): Response
+    public function comment(#[MapRecord(mapping: ['slug' => 'slug'])] Post $post): Response
     {
-        $post = $this->findPost($slug);
+        $this->denyHiddenPost($post);
         $this->denyAccessUnlessGranted('ROLE_USER');
         $form = $this->commentForm($post);
         if (!$form->execute()) {
@@ -74,14 +75,11 @@ class PostsController extends AbstractController
         return $this->redirectResponse($post->getURL() . '#comments', 303);
     }
 
-    private function findPost(string $slug): Post
+    private function denyHiddenPost(Post $post): void
     {
-        $post = $this->getModelManager()->findOneBySlug($slug);
-        if (!$post instanceof Post || (!$post->isPublished() && !$this->isGranted('edit', $post))) {
+        if (!$post->isPublished() && !$this->isGranted('edit', $post)) {
             throw $this->createNotFoundException('No such post.');
         }
-
-        return $post;
     }
 
     private function commentForm(Post $post): AbstractModelForm

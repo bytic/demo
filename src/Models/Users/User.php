@@ -7,6 +7,7 @@ namespace App\Models\Users;
 use ByTIC\Auth\Models\Users\Traits\AbstractUserTrait;
 use ByTIC\Auth\Users\UserInterface;
 use ByTIC\Common\Records\Record;
+use ByTIC\Notifications\Notifiable;
 
 /**
  * @property int $id
@@ -18,6 +19,7 @@ use ByTIC\Common\Records\Record;
 class User extends Record implements UserInterface
 {
     use AbstractUserTrait;
+    use Notifiable;
 
     public function getName(): string
     {

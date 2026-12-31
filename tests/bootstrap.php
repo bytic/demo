@@ -12,7 +12,7 @@ use Symfony\Component\Process\Process;
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 $root = dirname(__DIR__);
-$env = ['APP_ENV' => 'test', 'APP_DEBUG' => '1', 'MAIL_MAILER' => 'none', 'DB_DATABASE' => getenv('DB_DATABASE') ?: 'bytic_demo_test'];
+$env = ['APP_ENV' => 'test', 'APP_DEBUG' => '1', 'MAIL_MAILER' => 'none', 'MESSENGER_TRANSPORT_DSN' => 'sync://', 'DB_DATABASE' => getenv('DB_DATABASE') ?: 'bytic_demo_test'];
 
 // variables_order: without the E, .env would win over these values
 foreach ([['migrations:migrate'], ['demo:seed']] as $command) {
@@ -32,3 +32,4 @@ for ($i = 0; $i < 50 && !@file_get_contents("http://$address/health"); $i++) {
     usleep(100_000);
 }
 define('TEST_URL', "http://$address");
+define('TEST_ENV', $env);

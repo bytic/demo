@@ -29,11 +29,13 @@ final class PostApiController
         return new JsonResponse(['posts' => $posts]);
     }
 
-    #[Route('/api/posts/{slug}', name: 'api_post', methods: ['GET'])]
-    public function show(string $slug): JsonResponse
+    /**
+     * {slug:post} loads the post with this slug, or answers 404.
+     */
+    #[Route('/api/posts/{slug:post}', name: 'api_post', methods: ['GET'])]
+    public function show(Post $post): JsonResponse
     {
-        $post = $this->posts()->findOneBySlug($slug);
-        if (!$post || !$post->isPublished()) {
+        if (!$post->isPublished()) {
             throw new NotFoundHttpException('No such post.');
         }
 
