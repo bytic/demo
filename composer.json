@@ -23,15 +23,12 @@
     "symfony/yaml": "^7.4"
   },
   "require-dev": {
-    "bytic/phpqatools": "^1.0",
+    "bytic/phpqatools": "^1.0.22",
     "phpunit/phpunit": "^11.5",
     "symfony/browser-kit": "^7.4",
     "symfony/css-selector": "^7.4",
     "symfony/dom-crawler": "^7.4",
     "symfony/http-client": "^7.4"
-  },
-  "replace": {
-    "roave/security-advisories": "dev-latest"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
